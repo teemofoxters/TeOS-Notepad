@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+  <title>TeOS Notepad</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="blend" class="dark">
+  <header id="chrome">
+    <div class="tabsline">
+      <div id="tabs" role="tablist"></div>
+      <button class="icon newtab" id="newTab" title="Новый файл (⌘N)">＋</button>
+      <button class="icon" id="openBtn" title="Открыть файл (⌘O)">📂</button>
+      <button class="icon" id="saveBtn" title="Сохранить (⌘S)">💾</button>
+      <button class="icon" id="findBtn" title="Найти и заменить (⌘F)">⌕</button>
+      <button class="icon" id="settingsBtn" title="Настройки (⌘,)">⚙</button>
+      <button class="icon menu" id="menuBtn" title="Меню">☰</button>
+    </div>
+
+    <!-- macOS TextEdit-inspired Formatting Toolbar -->
+    <div class="textedit-bar" id="formatBar">
+      <div class="te-group" role="group" aria-label="Стиль шрифта">
+        <button type="button" class="te-btn" id="btnBold" title="Жирный (⌘B)"><b>B</b></button>
+        <button type="button" class="te-btn" id="btnItalic" title="Курсив (⌘I)"><i>I</i></button>
+        <button type="button" class="te-btn" id="btnUnderline" title="Подчёркнутый (⌘U)"><u>U</u></button>
+        <button type="button" class="te-btn" id="btnStrike" title="Зачёркнутый"><s>S</s></button>
+      </div>
+
+      <label class="te-color-swatch" title="Цвет текста">
+        <input type="color" id="fmtTextColor" value="#ffffff">
+        <span class="swatch-box" id="textColorBox"></span>
+      </label>
+
+      <div class="te-bg-wrap" title="Цвет выделения">
+        <label class="te-bg-swatch">
+          <input type="color" id="fmtBgColor" value="#ffd54f">
+          <span class="swatch-a" id="bgColorBox">A</span>
+        </label>
+        <button type="button" class="te-bg-clear" id="clearBgColor" title="Убрать выделение">×</button>
+      </div>
+
+      <select id="fmtFont" class="te-select te-font" title="Шрифт">
+        <option value='Helvetica, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'>Helvetica</option>
+        <option value='"SF Mono", Menlo, Consolas, "JetBrains Mono", monospace'>SF Mono</option>
+        <option value='Menlo, Monaco, "Courier New", monospace'>Menlo</option>
+        <option value='Inter, -apple-system, BlinkMacSystemFont, sans-serif'>Inter</option>
+        <option value='Georgia, "Times New Roman", serif'>Georgia</option>
+        <option value='"Segoe UI", Tahoma, sans-serif'>Segoe UI</option>
+        <option value='"Courier New", monospace'>Courier New</option>
+      </select>
+
+      <select id="fmtWeight" class="te-select te-weight" title="Начертание">
+        <option value="300">Light</option>
+        <option value="400" selected>Regular</option>
+        <option value="500">Medium</option>
+        <option value="600">Semibold</option>
+        <option value="700">Bold</option>
+      </select>
+
+      <select id="fmtSize" class="te-select te-size" title="Размер шрифта">
+        <option value="11">11</option>
+        <option value="12">12</option>
+        <option value="13">13</option>
+        <option value="14" selected>14</option>
+        <option value="16">16</option>
+        <option value="18">18</option>
+        <option value="20">20</option>
+        <option value="24">24</option>
+        <option value="28">28</option>
+        <option value="36">36</option>
+      </select>
+
+      <div class="te-group te-align" role="group" aria-label="Выравнивание">
+        <button type="button" class="te-btn active" data-align="left" title="По левому краю">≡</button>
+        <button type="button" class="te-btn" data-align="center" title="По центру">≣</button>
+        <button type="button" class="te-btn" data-align="right" title="По правому краю">≡</button>
+        <button type="button" class="te-btn" data-align="justify" title="По ширине">☰</button>
+      </div>
+
+      <select id="fmtList" class="te-select te-list" title="Списки">
+        <option value="">☰ Список</option>
+        <option value="bullet">• Маркеры</option>
+        <option value="number">1. Нумерация</option>
+        <option value="check">☐ Чеклист</option>
+      </select>
+
+      <select id="fmtLineHeight" class="te-select te-lh" title="Межстрочный интервал">
+        <option value="1.0">1,0</option>
+        <option value="1.15">1,15</option>
+        <option value="1.35">1,35</option>
+        <option value="1.5" selected>1,5</option>
+        <option value="2.0">2,0</option>
+      </select>
+
+      <div class="te-spacer"></div>
+
+      <button type="button" class="te-pill" id="modeToggle" title="Переключить режим: Код (Notepad++) / Форматированный текст (TextEdit)">Code</button>
+      <button type="button" class="te-pill" id="previewToggle" title="Предпросмотр Markdown / HTML">Preview</button>
+    </div>
+
+    <!-- Authentic macOS TextEdit Horizontal Ruler -->
+    <div class="ruler-bar" id="rulerBar" aria-hidden="true">
+      <div class="ruler-ticks" id="rulerTicks"></div>
+    </div>
+  </header>
+
+  <!-- Notepad++ Find & Replace Bar -->
+  <div id="findBar" class="find-bar hidden" role="search">
+    <div class="find-row">
+      <input id="findInput" type="search" placeholder="Найти…">
+      <span id="findCount" class="find-count">0 / 0</span>
+      <button type="button" class="te-btn" id="findCase" title="Учитывать регистр">Aa</button>
+      <button type="button" class="te-btn" id="findRegex" title="Регулярные выражения">.*</button>
+      <button type="button" class="te-btn" id="findWord" title="Слово целиком">ab</button>
+      <button type="button" class="icon small" id="findPrev" title="Предыдущее">↑</button>
+      <button type="button" class="icon small" id="findNext" title="Следующее">↓</button>
+      <input id="replaceInput" type="text" placeholder="Заменить на…">
+      <button type="button" class="te-pill" id="replaceOne">Заменить</button>
+      <button type="button" class="te-pill" id="replaceAll">Все</button>
+      <button type="button" class="icon small" id="findClose" title="Закрыть (Esc)">×</button>
+    </div>
+  </div>
+
+  <!-- Main Workspace: Notepad++ Code Editor / TextEdit Rich Editor / Split Preview -->
+  <main id="workspace" class="workspace">
+    <section id="codePane" class="editor-pane">
+      <div id="gutter" class="gutter" aria-hidden="true">1</div>
+      <div class="code-stack">
+        <pre id="highlightLayer" class="highlight-layer" aria-hidden="true"></pre>
+        <textarea id="codeEditor" class="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Начните печатать или перетащите сюда файл…"></textarea>
+      </div>
+    </section>
+    <section id="richPane" class="rich-pane hidden">
+      <div id="richEditor" class="rich-editor" contenteditable="true" spellcheck="true"></div>
+    </section>
+    <aside id="previewPane" class="preview-pane hidden">
+      <div class="preview-head"><span>Предпросмотр</span><button type="button" class="icon small" id="closePreview">×</button></div>
+      <div id="previewContent" class="preview-content"></div>
+    </aside>
+  </main>
+
+  <!-- Notepad++ Status Bar -->
+  <footer id="statusbar" class="statusbar">
+    <select id="syntaxSelect" class="status-select" title="Подсветка синтаксиса">
+      <option value="plain">Plain Text</option>
+      <option value="javascript">JavaScript</option>
+      <option value="html">HTML</option>
+      <option value="css">CSS</option>
+      <option value="json">JSON</option>
+      <option value="python">Python</option>
+      <option value="markdown">Markdown</option>
+      <option value="cpp">C / C++</option>
+      <option value="sql">SQL</option>
+      <option value="bash">Shell / Bash</option>
+    </select>
+    <button type="button" class="status-btn" id="statusPos" title="Перейти к строке (⌘G)">Ln 1, Col 1</button>
+    <span class="status-sep">|</span>
+    <span id="statusStats" class="status-info">0 симв. · 0 слов · 1 стр.</span>
+    <div class="status-spacer"></div>
+    <button type="button" class="status-btn" id="statusWrap" title="Перенос строк">Wrap: ON</button>
+    <button type="button" class="status-btn" id="statusEol" title="Переключить переводы строк">LF (Unix)</button>
+    <button type="button" class="status-btn" id="statusEnc" title="Кодировка">UTF-8</button>
+    <button type="button" class="status-btn" id="statusZoom" title="Сбросить масштаб">100%</button>
+  </footer>
+
+  <!-- Theme-Authentic Slide-Out / Popover Menu -->
+  <div id="menuBackdrop" class="menu-backdrop hidden"></div>
+  <aside id="themeMenu" class="theme-menu hidden" aria-label="Меню TeOS Notepad"></aside>
+
+  <!-- Slide-Out Settings Sheet (TeOS Browser Style) -->
+  <dialog id="settingsDialog">
+    <div class="dialoghead">
+      <div><h2>Настройки</h2><p>Персонализируйте TeOS Notepad</p></div>
+      <button class="icon" id="closeSettings">×</button>
+    </div>
+    <nav class="settings-tabs">
+      <button class="active" data-settings-page="general">Общие</button>
+      <button data-settings-page="about">О программе</button>
+      <button data-settings-page="credits">Благодарности</button>
+    </nav>
+    <section id="settingsGeneral" class="settings-view">
+      <label class="fieldlabel" for="languageSelect">Язык интерфейса</label>
+      <select id="languageSelect">
+        <option value="ru">Русский</option>
+        <option value="en">English</option>
+        <option value="uk">Українська</option>
+        <option value="zh">中文 (简体)</option>
+        <option value="ja">日本語</option>
+      </select>
+      <div class="style-header-row">
+        <label class="fieldlabel">Стиль интерфейса (12 тем TeOS)</label>
+        <button type="button" id="randomThemeBtn" class="appearance-button">🎲 Случайная</button>
+      </div>
+      <div id="styles" class="stylechoices"></div>
+      <label class="switchrow"><span>Тёмная тема</span> <input id="darkMode" type="checkbox" checked><span class="switch"></span></label>
+      <label class="switchrow"><span>Показывать линейку TextEdit</span> <input id="showRuler" type="checkbox" checked><span class="switch"></span></label>
+      <label class="switchrow"><span>Показывать номера строк</span> <input id="showGutter" type="checkbox" checked><span class="switch"></span></label>
+      <label class="switchrow"><span>Перенос длинных строк (Word Wrap)</span> <input id="wordWrap" type="checkbox" checked><span class="switch"></span></label>
+      <label class="switchrow"><span>Подсветка синтаксиса (Notepad++)</span> <input id="syntaxHighlight" type="checkbox" checked><span class="switch"></span></label>
+      <label class="fieldlabel" for="tabSizeSelect">Размер табуляции (пробелов)</label>
+      <select id="tabSizeSelect">
+        <option value="2" selected>2 пробела</option>
+        <option value="4">4 пробела</option>
+        <option value="8">8 пробелов</option>
+      </select>
+      <footer id="settingsFooter">TeOS Notepad 0.1 Dev Preview 1 · Electron</footer>
+    </section>
+
+    <section id="settingsAbout" class="settings-view about-page" hidden>
+      <div class="about-mark">TeOS<span>.</span></div>
+      <h3>TeOS Notepad 0.1 Dev Preview 1</h3>
+      <p class="about-lead">Мощный текстовый редактор экосистемы TeOS: функциональность Notepad++ в сочетании с панелью форматирования macOS TextEdit и 12 темами TeOS.</p>
+      <dl class="about-facts">
+        <div><dt>Версия</dt><dd id="aboutVersion">0.1 Dev Preview 1</dd></div>
+        <div><dt>Платформа</dt><dd id="aboutPlatform">—</dd></div>
+        <div><dt>Кодовое имя сборки</dt><dd id="aboutCodename">—</dd></div>
+        <div><dt>Темы</dt><dd>12 тем экосистемы TeOS</dd></div>
+      </dl>
+    </section>
+
+    <section id="settingsCredits" class="settings-view credits-page" hidden>
+      <h3>Благодарности</h3>
+      <p class="about-lead">Люди и ИИ, создавшие TeOS Notepad 0.1 Dev Preview 1.</p>
+      <div class="credits-grid">
+        <div class="credit-card credit-primary">
+          <div class="credit-avatar">TF</div>
+          <div class="credit-body">
+            <div class="credit-name">Teemo Foxters</div>
+            <div class="credit-role">Создатель и автор экосистемы TeOS</div>
+            <button type="button" class="credit-link" data-open-url="https://t.me/TeemoFoxters">TG: @TeemoFoxters ↗</button>
+          </div>
+        </div>
+        <div class="credit-card">
+          <div class="credit-avatar">AI</div>
+          <div class="credit-body">
+            <div class="credit-name">Codex и Antigravity</div>
+            <div class="credit-sub">GPT6 Sol и Gemini 4 Neon</div>
+            <div class="credit-role">Разработка, дизайн и архитектура</div>
+          </div>
+        </div>
+        <div class="credit-card">
+          <div class="credit-avatar">QT</div>
+          <div class="credit-body">
+            <div class="credit-name">Qwertyks_Tech</div>
+            <div class="credit-role">За некоторые идеи</div>
+          </div>
+        </div>
+        <div class="credit-card credit-fun">
+          <div class="credit-avatar">✨</div>
+          <div class="credit-body">
+            <div class="credit-name">Виола Фрамитова</div>
+            <div class="credit-role">За существование ✨</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </dialog>
+
+  <!-- Go to Line Dialog (⌘G) -->
+  <dialog id="gotoDialog" class="compact-dialog">
+    <div class="dialoghead"><div><h2>Перейти к строке</h2><p>Введите номер строки документа</p></div><button class="icon" id="closeGoto">×</button></div>
+    <input id="gotoInput" type="number" min="1" placeholder="1">
+    <div class="account-actions"><button type="button" id="cancelGoto" class="appearance-button">Отмена</button><button type="button" id="submitGoto" class="primary">Перейти</button></div>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>

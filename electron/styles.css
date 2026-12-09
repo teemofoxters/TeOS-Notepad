@@ -1,0 +1,988 @@
+:root {
+  color-scheme: light;
+  --bg: #f3f6fa;
+  --chrome: #eaf0f6;
+  --surface: #ffffff;
+  --editor-bg: #ffffff;
+  --gutter-bg: #f4f6f9;
+  --text: #16212b;
+  --muted: #6e7b88;
+  --line: #d9e1e8;
+  --accent: #f08324;
+  --radius: 10px;
+  --shadow: 0 12px 34px rgba(16, 28, 44, 0.16);
+  font: 13px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+}
+body.dark {
+  color-scheme: dark;
+  --bg: #1e1e1e;
+  --chrome: #252526;
+  --surface: #2d2d30;
+  --editor-bg: #1e1e1e;
+  --gutter-bg: #222224;
+  --text: #eceff4;
+  --muted: #9aa3ae;
+  --line: #3a3a3d;
+  --accent: #f38b2a;
+  --shadow: 0 14px 38px rgba(0, 0, 0, 0.48);
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden], .hidden { display: none !important; }
+
+/* ===== Chrome & Multi-Tab Strip (TeOS Browser DNA) ===== */
+#chrome {
+  background: var(--chrome);
+  border-bottom: 1px solid var(--line);
+  flex: none;
+  position: relative;
+  z-index: 10;
+}
+.tabsline {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 6px 10px 0 10px;
+  gap: 5px;
+  -webkit-app-region: drag;
+}
+body.platform-darwin .tabsline { padding-left: 78px; }
+.tabsline > .icon, .tab, .tab * { -webkit-app-region: no-drag; }
+#tabs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow: auto;
+  flex: 1;
+  height: 100%;
+  scrollbar-width: none;
+}
+.tab {
+  height: 32px;
+  min-width: 112px;
+  max-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px 9px 0 0;
+  background: transparent;
+  color: var(--muted);
+  white-space: nowrap;
+  font-size: 12px;
+}
+.tab.active {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 500;
+}
+.tab .title { flex: 1; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.tab-dirty { color: var(--accent); font-size: 11px; }
+.tab-glyph { font-size: 11px; opacity: .7; }
+.close { font-size: 15px; opacity: .6; padding: 0 3px; }
+.close:hover { opacity: 1; color: #ff5b5b; }
+.icon {
+  border: 0;
+  background: transparent;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 15px;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.icon:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+.icon.small { width: 24px; height: 24px; font-size: 14px; }
+
+/* ===== macOS TextEdit Formatting Toolbar (exact reference layout!) ===== */
+.textedit-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 6px 12px 7px;
+  background: var(--chrome);
+  border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+}
+.te-group {
+  display: inline-flex;
+  align-items: center;
+  background: color-mix(in srgb, var(--surface) 88%, var(--chrome));
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+  height: 27px;
+}
+.te-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  min-width: 28px;
+  height: 100%;
+  padding: 0 7px;
+  font-size: 12.5px;
+  display: grid;
+  place-items: center;
+  border-right: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+}
+.te-btn:last-child { border-right: 0; }
+.te-btn:hover { background: color-mix(in srgb, var(--accent) 15%, transparent); }
+.te-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.te-color-swatch {
+  position: relative;
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.te-color-swatch input,
+.te-bg-swatch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.swatch-box {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.te-bg-wrap {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  height: 27px;
+  overflow: hidden;
+}
+.te-bg-swatch {
+  position: relative;
+  width: 26px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.swatch-a {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  position: relative;
+}
+.swatch-a.no-bg::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 1.6px;
+  background: #ef4444;
+  transform: rotate(-42deg);
+}
+.te-bg-clear {
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  width: 18px;
+  height: 100%;
+  font-size: 12px;
+  padding: 0;
+}
+.te-bg-clear:hover { color: #ef4444; }
+
+.te-select {
+  height: 27px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  outline: none;
+}
+.te-font { width: 122px; }
+.te-weight { width: 88px; }
+.te-size { width: 58px; }
+.te-list { width: 86px; }
+.te-lh { width: 62px; }
+
+.te-spacer { flex: 1; }
+.te-pill {
+  height: 27px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.te-pill:hover { border-color: var(--accent); color: var(--accent); }
+.te-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ===== macOS TextEdit Horizontal Ruler ===== */
+.ruler-bar {
+  height: 28px;
+  background: color-mix(in srgb, var(--chrome) 92%, #000);
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+  padding: 0 12px;
+  user-select: none;
+}
+.ruler-ticks {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  min-width: 100%;
+}
+.ruler-unit {
+  flex: 0 0 64px;
+  height: 100%;
+  position: relative;
+  border-left: 1px solid color-mix(in srgb, var(--muted) 55%, transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-left: 3px;
+}
+.ruler-tri { font-size: 9px; color: var(--muted); line-height: 1; margin-top: 2px; }
+.ruler-num { font-size: 9.5px; color: var(--muted); line-height: 1; margin-bottom: 2px; }
+.ruler-sub {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 1px;
+  height: 6px;
+  background: color-mix(in srgb, var(--muted) 38%, transparent);
+}
+
+/* ===== Notepad++ Find & Replace Bar ===== */
+.find-bar {
+  padding: 7px 12px;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+.find-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.find-bar input {
+  height: 28px;
+  width: 190px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  outline: none;
+}
+.find-bar input:focus { border-color: var(--accent); }
+.find-count { font-size: 11px; color: var(--muted); min-width: 44px; text-align: center; }
+
+/* ===== Workspace: Code Pane / Rich Pane / Preview Pane ===== */
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  background: var(--editor-bg);
+  position: relative;
+}
+.editor-pane {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+}
+.gutter {
+  width: 48px;
+  padding: 14px 8px 14px 4px;
+  background: var(--gutter-bg);
+  border-right: 1px solid var(--line);
+  color: var(--muted);
+  text-align: right;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  white-space: pre;
+  overflow: hidden;
+  user-select: none;
+  flex: none;
+}
+.code-stack {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  height: 100%;
+}
+.code-editor,
+.highlight-layer {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 14px 18px;
+  border: 0;
+  outline: none;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  tab-size: 2;
+  word-wrap: break-word;
+  background: transparent;
+}
+.highlight-layer {
+  pointer-events: none;
+  color: var(--text);
+  z-index: 1;
+}
+.code-editor {
+  resize: none;
+  z-index: 2;
+  color: var(--text);
+  caret-color: var(--accent);
+}
+.code-editor.syntax-on {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Syntax Highlighting Colors (Notepad++ inspired) */
+.hl-kw { color: #c678dd; font-weight: 600; }
+.hl-str { color: #98c379; }
+.hl-com { color: #7f848e; font-style: italic; }
+.hl-num { color: #d19a66; }
+.hl-prop { color: #61afef; }
+body:not(.dark) .hl-kw { color: #7c3aed; }
+body:not(.dark) .hl-str { color: #15803d; }
+body:not(.dark) .hl-com { color: #64748b; }
+body:not(.dark) .hl-num { color: #c2410c; }
+body:not(.dark) .hl-prop { color: #0369a1; }
+
+/* TextEdit Rich Text Mode */
+.rich-pane {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: auto;
+  padding: 20px 28px;
+  background: var(--editor-bg);
+}
+.rich-editor {
+  min-height: 100%;
+  outline: none;
+  caret-color: var(--accent);
+}
+
+/* Split Markdown / HTML Preview */
+.preview-pane {
+  width: min(44%, 520px);
+  border-left: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+.preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.preview-content {
+  flex: 1;
+  overflow: auto;
+  padding: 16px 20px;
+  line-height: 1.6;
+}
+.preview-content code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 12px;
+}
+
+/* ===== Bottom Notepad++ Status Bar ===== */
+.statusbar {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  background: var(--chrome);
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--muted);
+  flex: none;
+}
+.status-select,
+.status-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+.status-select:hover,
+.status-btn:hover { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--text); }
+.status-spacer { flex: 1; }
+.status-sep { opacity: .4; }
+
+/* ===== Dialogs, Settings Sheet & Theme Menus (TeOS Browser Parity) ===== */
+#settingsDialog,
+.compact-dialog {
+  width: min(540px, calc(100% - 32px));
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+#settingsDialog::backdrop,
+.compact-dialog::backdrop { background: rgba(10, 16, 26, 0.38); }
+.dialoghead { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+.dialoghead h2 { margin: 0; font-size: 22px; }
+.dialoghead p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+.settings-tabs { display: flex; gap: 7px; margin: -6px 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.settings-tabs button { padding: 7px 13px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--muted); font-size: 12px; }
+.settings-tabs button.active { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.fieldlabel { display: block; font-size: 12px; font-weight: 600; margin: 16px 0 7px; }
+.style-header-row { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+.style-header-row .fieldlabel { margin: 0; }
+.stylechoices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.stylechoice { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px; text-align: left; font-size: 11px; min-height: 60px; }
+.stylechoice.active { border: 2px solid var(--accent); padding: 8px; }
+.stylechoice b { display: block; font-size: 12px; margin-bottom: 4px; }
+.switchrow { height: 42px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.switchrow input { position: absolute; opacity: 0; }
+.switch { width: 36px; height: 20px; border-radius: 99px; background: #8c96a3; position: relative; flex: none; }
+.switch:after { content: ""; width: 16px; height: 16px; background: #fff; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: .18s; }
+.switchrow input:checked + .switch { background: var(--accent); }
+.switchrow input:checked + .switch:after { left: 18px; }
+#settingsDialog select,
+.compact-dialog input { width: 100%; height: 36px; border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; background: var(--surface); color: var(--text); }
+.appearance-button { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; background: var(--surface); font-size: 11px; }
+.primary { border: 0; border-radius: 9px; padding: 9px 15px; background: var(--accent); color: #fff; font-weight: 500; }
+.account-actions { display: flex; gap: 8px; margin-top: 14px; }
+.account-actions button { flex: 1; }
+#settingsFooter { font-size: 10px; color: var(--muted); margin-top: 18px; text-align: right; }
+
+/* About & Credits */
+.about-mark { font-size: 38px; font-weight: 700; letter-spacing: -.06em; color: var(--accent); }
+.about-mark span { opacity: .65; }
+.about-lead { color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.about-facts { margin: 16px 0; padding: 4px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.about-facts > div { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.about-facts > div:last-child { border-bottom: 0; }
+.about-facts dt { color: var(--muted); }
+.about-facts dd { margin: 0; font-weight: 600; }
+.credits-grid { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
+.credit-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+.credit-primary { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+.credit-fun { border-style: dashed; }
+.credit-avatar { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 16%, var(--surface)); color: var(--accent); font-weight: 700; flex: none; }
+.credit-primary .credit-avatar { background: var(--accent); color: #fff; }
+.credit-name { font-size: 13.5px; font-weight: 600; }
+.credit-sub { font-size: 11px; color: var(--accent); }
+.credit-role { font-size: 11.5px; color: var(--muted); }
+.credit-link { margin-top: 6px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--accent); background: transparent; color: var(--accent); font-size: 11px; }
+.credit-link:hover { background: var(--accent); color: #fff; }
+
+/* Theme Menu & Animations */
+.menu-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(10, 16, 26, 0.28); }
+.theme-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 300px;
+  z-index: 50;
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  transform: translateX(100%);
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1);
+}
+.theme-menu.open { transform: translateX(0); }
+.menu-header { display: flex; align-items: center; gap: 8px; padding: 14px 16px 10px; font-weight: 600; border-bottom: 1px solid var(--line); }
+.menu-ver { font-size: 10px; color: var(--muted); margin-left: auto; }
+.menu-list { display: flex; flex-direction: column; padding: 6px; gap: 2px; }
+.menu-item { width: 100%; display: flex; align-items: center; gap: 9px; padding: 8px 10px; border: 0; border-radius: 8px; background: transparent; text-align: left; font-size: 12.5px; }
+.menu-item:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.menu-icon { width: 18px; text-align: center; }
+.menu-label { flex: 1; }
+.menu-key { font: 10px ui-monospace, monospace; color: var(--muted); }
+.menu-sep { height: 1px; background: var(--line); margin: 4px 8px; }
+.menu-zoom-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-top: 1px solid var(--line); margin-top: auto; font-size: 12px; }
+.menu-zoom-btns { display: flex; gap: 4px; }
+.menu-zoom-btns button { min-width: 28px; height: 24px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+
+/* Toast */
+#toast {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  transform: translate(-50%, -14px);
+  opacity: 0;
+  pointer-events: none;
+  background: #1b2430ee;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  z-index: 200;
+  transition: .2s;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ===== 12 TeOS Browser Themes + Per-Theme Blur & Side-Sheet Rules ===== */
+@keyframes teos-slide-right { from { transform: translateX(100%); } to { transform: translateX(0); } }
+body.windows8 #settingsDialog[open],
+body.windows8-reborn #settingsDialog[open],
+body.ios7 #settingsDialog[open],
+body.material #settingsDialog[open] {
+  margin: 0 0 0 auto; height: 100vh; max-height: 100vh; border-radius: 0; animation: teos-slide-right .24s ease;
+}
+body.ios26 #settingsDialog[open],
+body.blend #settingsDialog[open] {
+  margin: 12px 12px 12px auto; height: calc(100vh - 24px); max-height: calc(100vh - 24px); animation: teos-slide-right .24s ease;
+}
+
+/* Windows 8 Classic (No blur + Charms Bar) */
+body.windows8 { --bg: #00183f; --chrome: #00183f; --surface: #0a2550; --editor-bg: #071936; --gutter-bg: #06142c; --text: #fff; --muted: #b8cde8; --line: #1e3f70; --accent: #00a4ef; }
+body.windows8 * { backdrop-filter: none !important; }
+body.windows8 .tab, body.windows8 .te-group, body.windows8 .te-select, body.windows8 .te-pill, body.windows8 .theme-menu { border-radius: 0; }
+body.windows8 .charms-clock { position: fixed; left: 32px; bottom: 32px; padding: 18px 24px; background: #0d0d0ff0; color: #fff; pointer-events: none; }
+body.windows8 .charms-time { font-size: 42px; font-weight: 200; }
+
+/* Windows 8 Reborn (Very light 4px blur) */
+body.windows8-reborn { --accent: #0078d7; }
+body.windows8-reborn .theme-menu, body.windows8-reborn #settingsDialog { backdrop-filter: blur(4px); }
+
+/* Classic Windows (No blur + 3D bevels + vertical blue Start Menu) */
+body.classic { --bg: #c0c0c0; --chrome: #c0c0c0; --surface: #dfdfdf; --editor-bg: #ffffff; --gutter-bg: #ececec; --text: #111; --muted: #444; --line: #808080; --accent: #0a246a; font-family: Tahoma, Arial, sans-serif; }
+body.classic * { backdrop-filter: none !important; border-radius: 0 !important; }
+body.classic .theme-menu { top: 48px; bottom: auto; right: 10px; max-height: calc(100vh - 64px); border: 2px solid; border-color: #fff #404040 #404040 #fff; }
+.classic-start-layout { display: flex; }
+.classic-start-banner { width: 26px; background: linear-gradient(0deg, #0a246a, #3a6ea5); color: #fff; display: flex; align-items: flex-end; justify-content: center; padding: 10px 0; }
+.classic-start-banner span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px; }
+.classic-start-body { flex: 1; }
+
+/* Windows Aero */
+body.aero { --accent: #1878c8; }
+body.aero #chrome { background: linear-gradient(180deg, #d8efffe6, #a4d2f4e6); color: #102a42; }
+body.aero.dark #chrome { background: linear-gradient(180deg, #274a6ee6, #132d48e6); color: #eef6ff; }
+
+/* Windows Fluent (Strong Acrylic blur) */
+body.fluent { --accent: #0067c0; }
+body.fluent.dark { --accent: #60cdff; }
+body.fluent #chrome, body.fluent .theme-menu, body.fluent #settingsDialog { backdrop-filter: blur(26px) saturate(160%); }
+
+/* OS X Mavericks */
+body.mavericks { --accent: #2272d6; }
+body.mavericks:not(.dark) #chrome { background: linear-gradient(180deg, #e9e9e9, #c2c2c2); }
+
+/* OS X Yosemite (Vibrancy blur) */
+body.yosemite { --accent: #1d82ff; }
+body.yosemite #chrome, body.yosemite .theme-menu, body.yosemite #settingsDialog { backdrop-filter: blur(26px) saturate(185%); }
+
+/* Mac OS 9 (Platinum pinstripes, no blur) */
+body.macos9 { --bg: #dddddd; --chrome: #dddddd; --surface: #eeeeee; --editor-bg: #ffffff; --gutter-bg: #e6e6e6; --text: #000; --muted: #444; --line: #000; --accent: #333399; font-family: "Geneva", Arial, sans-serif; }
+body.macos9 * { backdrop-filter: none !important; border-radius: 0 !important; }
+body.macos9 .tabsline { background: repeating-linear-gradient(180deg, #f0f0f0 0 1px, #d2d2d2 1px 2px); }
+
+/* iOS 7 (Blur + Control Center toggles) */
+body.ios7 { --accent: #007aff; }
+body.ios7 #chrome, body.ios7 .theme-menu, body.ios7 #settingsDialog { backdrop-filter: blur(22px) saturate(170%); }
+.ios7-cc-toggles { display: flex; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.ios7-cc-circle { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: transparent; font-size: 16px; display: grid; place-items: center; }
+
+/* iOS 26 Liquid Glass (Blur only around menus & chrome) */
+body.ios26 { --accent: #4ecbff; }
+body.ios26 .theme-menu, body.ios26 #settingsDialog {
+  border-radius: 26px;
+  backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+}
+
+/* Light Design (Blend with blur) */
+body.blend { --accent: #0b7771; }
+body.blend.dark { --accent: #f38b2a; }
+body.blend .theme-menu, body.blend #settingsDialog { backdrop-filter: blur(18px) saturate(140%); }
+
+/* Material Design 3 Expressive (Light 6px blur + Expressive Pink CTA + Right Drawer & Matching Side Sheet) */
+body.material { --accent: #5e4290; }
+body.material.dark { --accent: #d4beff; }
+body.material #settingsDialog,
+body.material #settingsDialog[open] {
+  border-radius: 28px 0 0 28px !important;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: var(--surface);
+  backdrop-filter: blur(6px);
+}
+body.material .theme-menu {
+  left: auto;
+  right: 0;
+  border-right: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 28px 0 0 28px;
+  transform: translateX(100%);
+  backdrop-filter: blur(6px);
+}
+body.material .theme-menu.open { transform: translateX(0); }
+.md3-drawer-cta-wrap { padding: 8px 14px; }
+.md3-expressive-cta { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border: 0; border-radius: 16px; background: #ff9dff; color: #380b45; font-weight: 600; }
+
+
+/* ==========================================================================
+   TeOS Notepad — 12 Radically Distinct Theme Makeovers (Chrome, Buttons, Ruler, Editor)
+   ========================================================================== */
+
+/* 1. Windows 8 Classic — Sharp Flat Metro Cobalt & Deep Navy */
+body.windows8, body.windows8.dark {
+  --bg: #00183f; --chrome: #00183f; --surface: #0a2859; --editor-bg: #06152e; --gutter-bg: #041024;
+  --text: #ffffff; --muted: #b4cde9; --line: #1d4276; --accent: #0078d7;
+  font-family: "Segoe UI", sans-serif;
+}
+body.windows8 .tab { background: #0f3264; color: #d4e6fb; border-radius: 0; }
+body.windows8 .tab.active { background: #0078d7; color: #fff; }
+body.windows8 .te-group, body.windows8 .te-select, body.windows8 .te-pill, body.windows8 .te-bg-wrap {
+  border-radius: 0; background: #0d2e60; border: 1px solid #26528f;
+}
+body.windows8 .te-btn.active, body.windows8 .te-pill.active { background: #00a4ef; color: #001433; font-weight: 700; }
+body.windows8 .ruler-bar { background: #03122b; border-color: #1d4276; }
+body.windows8 .statusbar { background: #0078d7; color: #fff; border-top: 0; }
+body.windows8 .statusbar .status-btn, body.windows8 .statusbar .status-select { color: #fff; }
+
+/* 2. Windows 8 Reborn — Crisp Sky-Blue Workspace & Accent Underlines */
+body.windows8-reborn {
+  --bg: #eaf2fb; --chrome: #ddeaf8; --surface: #f8fbff; --editor-bg: #ffffff; --gutter-bg: #edf5fc;
+  --text: #14324c; --muted: #5c7a94; --line: #c4d8ec; --accent: #0078d7;
+}
+body.windows8-reborn.dark {
+  --bg: #152431; --chrome: #1b2f40; --surface: #233a4e; --editor-bg: #12202c; --gutter-bg: #172736;
+  --text: #eaf4fb; --muted: #9eb7cc; --line: #334f66; --accent: #4db2ff;
+}
+body.windows8-reborn .tab { border-radius: 6px 6px 0 0; }
+body.windows8-reborn .tab.active { border-top: 3px solid var(--accent); background: var(--editor-bg); }
+body.windows8-reborn .te-group, body.windows8-reborn .te-select, body.windows8-reborn .te-pill { border-radius: 5px; }
+body.windows8-reborn .statusbar { background: var(--chrome); border-top: 2px solid var(--accent); }
+
+/* 3. Classic Windows (95/98/2000) — Beveled 3D Gray & Navy Title Accents */
+body.classic, body.classic.dark {
+  --bg: #c0c0c0; --chrome: #c0c0c0; --surface: #dfdfdf; --editor-bg: #ffffff; --gutter-bg: #e8e8e8;
+  --text: #111111; --muted: #404040; --line: #808080; --accent: #0a246a;
+  font-family: Tahoma, "MS Sans Serif", Arial, sans-serif;
+}
+body.classic.dark {
+  --bg: #888888; --chrome: #888888; --surface: #a2a2a2; --editor-bg: #1c1c1c; --gutter-bg: #2a2a2a; --text: #f0f0f0; --muted: #cccccc;
+}
+body.classic #chrome { border-bottom: 2px solid #404040; box-shadow: inset 1px 1px #fff; }
+body.classic .tab, body.classic .icon, body.classic .te-group, body.classic .te-select, body.classic .te-pill, body.classic .te-bg-wrap {
+  border: 2px solid !important; border-color: #ffffff #555555 #555555 #ffffff !important;
+  background: #c0c0c0 !important; color: #111 !important;
+}
+body.classic .tab.active { background: #0a246a !important; color: #fff !important; }
+body.classic .te-btn.active, body.classic .te-pill.active, body.classic .icon:active {
+  border-color: #555555 #ffffff #ffffff #555555 !important; background: #0a246a !important; color: #fff !important;
+}
+body.classic .editor-pane { border: 2px inset #808080; }
+body.classic .ruler-bar { background: #d4d0c8; border-top: 1px solid #808080; }
+body.classic .statusbar { background: #c0c0c0; border-top: 2px solid #fff; color: #111; }
+body.classic .statusbar .status-btn, body.classic .statusbar .status-select { color: #111; border: 1px inset #888; }
+
+/* 4. Windows Aero (Vista / 7) — Glossy Diagonal Glass & Glowing Cyan Buttons */
+body.aero {
+  --bg: #d9eeff; --chrome: #c4e2fa; --surface: #f4faff; --editor-bg: #ffffff; --gutter-bg: #eaf5ff;
+  --text: #102942; --muted: #4b6d8c; --line: #7eb2dc; --accent: #1878c8;
+  font-family: "Segoe UI", sans-serif;
+}
+body.aero.dark {
+  --bg: #0f2438; --chrome: #16334f; --surface: #1c3c5c; --editor-bg: #0c1d2e; --gutter-bg: #11263b;
+  --text: #edf6ff; --muted: #9bc0df; --line: #3e6c96; --accent: #59c2ff;
+}
+body.aero #chrome {
+  background:
+    linear-gradient(125deg, rgba(255,255,255,0.42) 0 26%, transparent 27% 55%, rgba(255,255,255,0.2) 56% 70%, transparent 71%),
+    linear-gradient(180deg, #e7f5ff 0%, #b5dcf8 49%, #9ac9ee 50%, #c6e6fc 100%);
+  border-bottom: 1px solid #4d80ad;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85);
+}
+body.aero.dark #chrome {
+  background: linear-gradient(180deg, #2b5278 0%, #163350 49%, #10273f 50%, #1d3f61 100%);
+  border-color: #3e6b94;
+}
+body.aero .textedit-bar { background: transparent; border-top-color: rgba(255,255,255,0.4); }
+body.aero .te-group, body.aero .te-select, body.aero .te-pill, body.aero .icon {
+  background: linear-gradient(180deg, rgba(255,255,255,0.86) 0%, rgba(214,236,252,0.8) 50%, rgba(186,220,248,0.82) 51%, rgba(220,240,255,0.86) 100%);
+  border: 1px solid #6b9bc4;
+  color: #10365c;
+  box-shadow: inset 0 1px 0 #fff;
+}
+body.aero.dark .te-group, body.aero.dark .te-select, body.aero.dark .te-pill, body.aero.dark .icon {
+  background: linear-gradient(180deg, #325e88, #1b3b5c 50%, #15314d 51%, #23496e);
+  border-color: #5384b0;
+  color: #eaf5ff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
+}
+body.aero .te-btn:hover, body.aero .icon:hover, body.aero .te-pill:hover {
+  box-shadow: 0 0 10px #66c2ffaa, inset 0 1px 0 #fff;
+}
+body.aero .te-btn.active, body.aero .te-pill.active {
+  background: linear-gradient(180deg, #64c4ff, #1775c4);
+  color: #fff;
+}
+
+/* 5. Windows Fluent (Windows 11) — Mica Chrome & Bottom-Indicator Tabs */
+body.fluent {
+  --bg: #eff4f9; --chrome: #e7eff8; --surface: #ffffff; --editor-bg: #ffffff; --gutter-bg: #f5f8fc;
+  --text: #1a1f26; --muted: #5e6875; --line: #d8e1ec; --accent: #0067c0;
+  font-family: "Segoe UI Variable", "Segoe UI", sans-serif;
+}
+body.fluent.dark {
+  --bg: #1c1f24; --chrome: #20242b; --surface: #2a2f38; --editor-bg: #1e2127; --gutter-bg: #23272f;
+  --text: #f2f5fa; --muted: #9fa9b6; --line: #363c47; --accent: #60cdff;
+}
+body.fluent .tab { border-radius: 8px 8px 0 0; position: relative; }
+body.fluent .tab.active::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 0; height: 3px; border-radius: 99px; background: var(--accent);
+}
+body.fluent .te-group, body.fluent .te-select, body.fluent .te-pill { border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+
+/* 6. OS X Mavericks (10.9) — Brushed Aluminum & Glossy Aqua Blue */
+body.mavericks {
+  --bg: #dcdcdc; --chrome: #cfcfcf; --surface: #f4f4f4; --editor-bg: #ffffff; --gutter-bg: #efefef;
+  --text: #1c1c1c; --muted: #5a5a5a; --line: #9c9c9c; --accent: #2272d6;
+  font-family: "Lucida Grande", "Helvetica Neue", sans-serif;
+}
+body.mavericks.dark {
+  --bg: #252930; --chrome: #30353e; --surface: #3b414c; --editor-bg: #1d2127; --gutter-bg: #242931;
+  --text: #eef2f7; --muted: #a1abb8; --line: #4d5563; --accent: #4c9dff;
+}
+body.mavericks:not(.dark) #chrome {
+  background: linear-gradient(180deg, #ececec 0%, #d4d4d4 50%, #bdbdbd 100%);
+  border-bottom: 1px solid #8a8a8a;
+}
+body.mavericks:not(.dark) .textedit-bar { background: transparent; }
+body.mavericks:not(.dark) .te-group, body.mavericks:not(.dark) .te-select, body.mavericks:not(.dark) .te-pill {
+  background: linear-gradient(180deg, #ffffff, #dcdcdc);
+  border: 1px solid #969696;
+  border-radius: 5px;
+  box-shadow: inset 0 1px 0 #fff, 0 1px 0 rgba(255,255,255,0.6);
+}
+body.mavericks .te-btn.active, body.mavericks .te-pill.active {
+  background: linear-gradient(180deg, #5da7f7, #1c6ee0);
+  border-color: #1656ad;
+  color: #fff;
+}
+
+/* 7. OS X Yosemite (10.10) — Flat Frosted Vibrancy & Crisp Hairlines */
+body.yosemite {
+  --bg: #f3f5f8; --chrome: rgba(242, 244, 248, 0.88); --surface: #ffffff; --editor-bg: #ffffff; --gutter-bg: #f6f7fa;
+  --text: #1c1f24; --muted: #6c7380; --line: #d5dae2; --accent: #1d82ff;
+  font-family: "Helvetica Neue", -apple-system, sans-serif;
+}
+body.yosemite.dark {
+  --bg: #21252e; --chrome: rgba(36, 40, 50, 0.88); --surface: #2e3340; --editor-bg: #1b1f27; --gutter-bg: #222630;
+  --text: #f3f5fa; --muted: #a4acb9; --line: #3a404f; --accent: #45a0ff;
+}
+body.yosemite .tab { border-radius: 6px; height: 28px; }
+body.yosemite .te-group, body.yosemite .te-select, body.yosemite .te-pill { border-radius: 6px; }
+
+/* 8. Mac OS 9 — Classic Platinum Pinstripes, 1px Black Outlines & Purple Accent */
+body.macos9, body.macos9.dark {
+  --bg: #dddddd; --chrome: #dddddd; --surface: #eeeeee; --editor-bg: #ffffff; --gutter-bg: #e6e6e6;
+  --text: #000000; --muted: #444444; --line: #000000; --accent: #333399;
+  font-family: "Geneva", "Charcoal", Arial, sans-serif;
+}
+body.macos9.dark {
+  --bg: #52525e; --chrome: #52525e; --surface: #636370; --editor-bg: #24242c; --gutter-bg: #32323d; --text: #fff; --muted: #cccce0; --accent: #9090ff;
+}
+body.macos9 .tabsline { background: repeating-linear-gradient(180deg, #f3f3f3 0 1px, #d0d0d0 1px 2px); border-bottom: 1px solid #000; }
+body.macos9.dark .tabsline { background: repeating-linear-gradient(180deg, #646474 0 1px, #4d4d5a 1px 2px); }
+body.macos9 .te-group, body.macos9 .te-select, body.macos9 .te-pill, body.macos9 .icon {
+  border: 1px solid #000 !important;
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #999, 1px 1px 0 rgba(0,0,0,0.35);
+}
+body.macos9 .tab { border: 1px solid #000; border-bottom: 0; background: #cccccc; color: #000; }
+body.macos9 .tab.active { background: #eeeeee; font-weight: 700; }
+body.macos9 .ruler-bar { background: repeating-linear-gradient(180deg, #efefef 0 1px, #dcdcdc 1px 2px); }
+
+/* 9. iOS 7 — Airy Borderless Controls & Warm Notes Paper Canvas */
+body.ios7 {
+  --bg: #f7f8fa; --chrome: rgba(247, 248, 250, 0.88); --surface: #ffffff; --editor-bg: #fdfcf7; --gutter-bg: #f6f4ec;
+  --text: #1c1c1e; --muted: #76808c; --line: #dce2e8; --accent: #007aff;
+  font-family: "Helvetica Neue", -apple-system, sans-serif;
+}
+body.ios7.dark {
+  --bg: #1c2026; --chrome: rgba(30, 35, 42, 0.88); --surface: #282e37; --editor-bg: #181c22; --gutter-bg: #1f242c;
+  --text: #f2f5f8; --muted: #98a4b2; --line: #343d48; --accent: #389bff;
+}
+body.ios7 .te-group, body.ios7 .te-select, body.ios7 .te-pill {
+  border-radius: 10px; border-color: transparent; background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+body.ios7 .icon { color: var(--accent); }
+body.ios7 .switchrow input:checked + .switch { background: #4cd964; }
+
+/* 10. iOS 26 · Liquid Glass — Crisp Light Frosted Glass & Deep Dark Aquatic Glass */
+body.ios26 {
+  --bg: rgba(236, 246, 255, 0.92);
+  --chrome: rgba(224, 240, 255, 0.88);
+  --surface: rgba(255, 255, 255, 0.82);
+  --editor-bg: #f7fbff;
+  --gutter-bg: #ebf4fc;
+  --text: #10253b;
+  --muted: #4b6580;
+  --line: rgba(16, 52, 92, 0.16);
+  --accent: #0b84d8;
+}
+body.ios26 #chrome {
+  background: linear-gradient(145deg, rgba(224, 241, 255, 0.94), rgba(206, 232, 252, 0.9) 60%, rgba(226, 240, 255, 0.94));
+  color: #10253b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 #ffffff, 0 4px 16px rgba(16, 56, 98, 0.08);
+}
+body.ios26 #chrome .tab,
+body.ios26 #chrome .icon,
+body.ios26 #chrome .te-btn,
+body.ios26 #chrome .te-select,
+body.ios26 #chrome .te-pill { color: #10253b; }
+body.ios26 .tab { border-radius: 999px; height: 28px; background: rgba(255, 255, 255, 0.45); border: 1px solid rgba(255, 255, 255, 0.72); }
+body.ios26 .tab.active { background: rgba(255, 255, 255, 0.92); border-color: #ffffff; box-shadow: 0 2px 10px rgba(16, 56, 98, 0.12); }
+body.ios26 .te-group,
+body.ios26 .te-select,
+body.ios26 .te-pill,
+body.ios26 .te-bg-wrap {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 6px rgba(16, 56, 98, 0.06);
+}
+body.ios26 .te-btn.active,
+body.ios26 .te-pill.active { background: #0b84d8; color: #fff !important; }
+body.ios26 .textedit-bar { background: transparent; }
+body.ios26 .ruler-bar { background: rgba(214, 234, 250, 0.72); color: #3b5875; }
+body.ios26 .theme-menu,
+body.ios26 #settingsDialog {
+  background: rgba(238, 247, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: #10253b;
+  box-shadow: inset 0 1px 0 #ffffff, 0 18px 48px rgba(16, 52, 92, 0.22);
+}
+
+body.ios26.dark {
+  --bg: rgba(12, 30, 56, 0.92);
+  --chrome: rgba(12, 34, 64, 0.88);
+  --surface: rgba(255, 255, 255, 0.12);
+  --editor-bg: #09182e;
+  --gutter-bg: #0d213d;
+  --text: #edf7ff;
+  --muted: #98bcde;
+  --line: rgba(255, 255, 255, 0.24);
+  --accent: #52d6ff;
+}
+body.ios26.dark #chrome {
+  background: linear-gradient(145deg, #0d3b6e, #126a8f 60%, #0b2d63);
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+body.ios26.dark #chrome .tab,
+body.ios26.dark #chrome .icon,
+body.ios26.dark #chrome .te-btn,
+body.ios26.dark #chrome .te-select,
+body.ios26.dark #chrome .te-pill { color: #fff; }
+body.ios26.dark .tab { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.22); }
+body.ios26.dark .tab.active { background: rgba(255, 255, 255, 0.28); border-color: rgba(255, 255, 255, 0.65); }
+body.ios26.dark .te-group,
+body.ios26.dark .te-select,
+body.ios26.dark .te-pill,
+body.ios26.dark .te-bg-wrap {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+body.ios26.dark .ruler-bar { background: rgba(8, 28, 56, 0.72); color: #cde8ff; }
+body.ios26.dark .theme-menu,
+body.ios26.dark #settingsDialog {
+  background: rgba(14, 34, 64, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #edf7ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 20px 54px rgba(0, 10, 28, 0.55);
+}
+
+/* 11. Light Design (Blend) — Warm Editorial Paper & Jade / Amber Accents */
+body.blend {
+  --bg: #f2f0e9; --chrome: #e9e6dc; --surface: #fffefa; --editor-bg: #fffefa; --gutter-bg: #f5f3ea;
+  --text: #19333a; --muted: #6c7d7d; --line: #d6dad0; --accent: #0b7771;
+}
+body.blend.dark {
+  --bg: #181c20; --chrome: #21262b; --surface: #282e35; --editor-bg: #1a1e23; --gutter-bg: #20252b;
+  --text: #eef2f5; --muted: #98a4b0; --line: #343b44; --accent: #f38b2a;
+}
+body.blend .te-group, body.blend .te-select, body.blend .te-pill { border-radius: 10px; }
+
+/* 12. Material Design 3 Expressive — Lavender Canvas, Floating White Pills & Hot-Pink FAB */
+body.material {
+  --bg: #e6e4f8; --chrome: #e6e4f8; --surface: #ffffff; --editor-bg: #fcfbff; --gutter-bg: #f1effc;
+  --text: #1e192b; --muted: #58506e; --line: #cdc7e0; --accent: #5e4290;
+  font-family: "Google Sans", "Roboto", -apple-system, sans-serif;
+}
+body.material.dark {
+  --bg: #16131f; --chrome: #16131f; --surface: #241f33; --editor-bg: #1a1625; --gutter-bg: #201c2e;
+  --text: #efebf9; --muted: #b7afc9; --line: #3b3450; --accent: #d4beff;
+}
+body.material .tab { border-radius: 999px; height: 30px; }
+body.material .tab.active { background: var(--surface); box-shadow: 0 2px 8px rgba(74, 52, 122, 0.12); }
+body.material #newTab {
+  background: #ff9dff; color: #380b45; border-radius: 11px; font-weight: 700;
+  transition: border-radius .25s cubic-bezier(.34, 1.56, .64, 1), transform .2s;
+}
+body.material #newTab:hover { border-radius: 999px; transform: scale(1.08); background: #ff9dff; color: #380b45; }
+body.material .te-group, body.material .te-select, body.material .te-pill, body.material .te-bg-wrap {
+  border-radius: 999px; border: 0; background: var(--surface);
+  box-shadow: 0 2px 8px rgba(74, 52, 122, 0.08);
+}
+body.material .te-btn.active, body.material .te-pill.active {
+  background: #5e4290; color: #fff; border-radius: 999px;
+}
+body.material.dark .te-btn.active, body.material.dark .te-pill.active {
+  background: #ff9dff; color: #380b45;
+}
+body.material .ruler-bar { background: color-mix(in srgb, var(--chrome) 86%, var(--surface)); border-top: 0; }
+body.material .switch { width: 46px; height: 26px; border: 2px solid var(--muted); background: transparent; }
+body.material .switch:after { width: 14px; height: 14px; top: 4px; left: 4px; background: var(--muted); }
+body.material .switchrow input:checked + .switch { border-color: var(--accent); background: var(--accent); }
+body.material .switchrow input:checked + .switch:after { width: 20px; height: 20px; top: 1px; left: 21px; background: #fff; }
