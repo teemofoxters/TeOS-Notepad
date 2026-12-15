@@ -1,11 +1,12 @@
-# TeOS Notepad
+# TeOS Notepad 0.2 Release (`linosNEVERcomeback`)
 
-**TeOS Notepad** (`0.1 Dev Preview 1`) — текстовый и код-редактор экосистемы TeOS:
-- Полное визуальное единство с **TeOS Browser** (все 12 тем, тёмный/светлый режим, выезжающие настройки и тематические меню).
-- Панель форматирования и линейка в стиле **macOS TextEdit** (`B/I/U/S`, цвета текста и выделения, шрифт, начертание, размер, выравнивание, списки, межстрочный интервал).
-- Функциональность **Notepad++**: многовкладочность с автосохранением сессии, номера строк, подсветка синтаксиса (10 языков), Find & Replace с Regex/Match Case/Whole Word, Go to Line (`⌘G`), операции со строками, переключение `LF/CRLF/CR` и кодировок, перетаскивание файлов и живой предпросмотр Markdown/HTML.
+**TeOS Notepad 0.2 Release** (`linosNEVERcomeback`) — текстовый и код-редактор экосистемы TeOS:
+- **13 тем TeOS** (перенесена тема **SerenityOS** + выбор надписи в меню **Win Classic**: `Windows 2000 Pro`, `Windows 95/98/ME/2000/XP/Server 2003/Vista Classic/7 Classic`, `TeOS Notepad`; без старых linOS-тем).
+- Единые выезжающие справа **Настройки** и **Меню** во всех темах, исправленные светлая тема **iOS 26 Liquid Glass** и правое меню **Material Design 3 Expressive**.
+- Панель форматирования и линейка в стиле **macOS TextEdit** + функциональность **Notepad++** (многовкладочность, номера строк, подсветка 10 языков, Find & Replace с Regex, Go to Line, операции со строками, LF/CRLF/CR, кодировки, Drag & Drop и живой предпросмотр Markdown/HTML).
 
-## Запуск и сборка
-- `npm install`
-- `npm run start`
-- `npm run dist:mac`
+## Downloads
+- macOS Apple Silicon (arm64): DMG & ZIP
+- macOS Intel (x64): DMG & ZIP
+- Windows (x64): ZIP
+- Linux (universal): AppImage

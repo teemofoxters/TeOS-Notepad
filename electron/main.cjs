@@ -4,8 +4,8 @@ const fs = require('node:fs');
 const packageInfo = require('../package.json');
 
 const PRODUCT_NAME = 'TeOS Notepad';
-const DISPLAY_VERSION = packageInfo.displayVersion || '0.1 Dev Preview 1';
-const BUILD_CODENAME = ({ darwin: 'TeOSNote_mac0x1', win32: 'TeOSNote_win0x91', linux: 'TeOSNote_lin0x3' })[process.platform] || 'TeOSNote_0x1';
+const DISPLAY_VERSION = packageInfo.displayVersion || '0.2 Release';
+const BUILD_CODENAME = 'linosNEVERcomeback';
 
 app.setName(PRODUCT_NAME);
 if (process.platform === 'win32') app.setAppUserModelId('com.teos.notepad');
@@ -153,6 +153,17 @@ ipcMain.handle('shell:open-external', (_event, url) => {
 
 ipcMain.handle('app:print', () => {
   if (win && !win.isDestroyed()) win.webContents.print();
+});
+
+ipcMain.handle('legacy:unsupported', async () => {
+  if (!win || win.isDestroyed()) return;
+  await dialog.showMessageBox(win, {
+    type: 'error',
+    title: 'TeOS Legacy — Ошибка совместимости',
+    message: 'TeOS Notepad не существовал в эпоху linOS 1.0',
+    detail: 'Это приложение вышло позже эпохи linOS («One System. Every Era»). Интерфейс будет сброшен на стандартную тему Light Design (гибрид Notepad++ / TextEdit).',
+    buttons: ['OK']
+  });
 });
 
 ipcMain.on('tab:context-menu', (_event, { id, hasPath, canCloseOthers }) => {

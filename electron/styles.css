@@ -986,3 +986,66 @@ body.material .switch { width: 46px; height: 26px; border: 2px solid var(--muted
 body.material .switch:after { width: 14px; height: 14px; top: 4px; left: 4px; background: var(--muted); }
 body.material .switchrow input:checked + .switch { border-color: var(--accent); background: var(--accent); }
 body.material .switchrow input:checked + .switch:after { width: 20px; height: 20px; top: 1px; left: 21px; background: #fff; }
+
+.stylechoice-legacy { border-style: dashed; grid-column: 1 / -1; }
+
+
+/* Universal Consistent Right-Edge Slide-Out for Settings & Menu across all themes */
+#settingsDialog[open] {
+  margin: 0 0 0 auto !important;
+  width: min(540px, 92vw) !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  animation: teos-slide-right .24s cubic-bezier(.22, 1, .36, 1) !important;
+}
+.theme-menu {
+  top: 0 !important;
+  right: 0 !important;
+  left: auto !important;
+  bottom: 0 !important;
+  max-height: 100vh !important;
+  transform: translateX(100%) !important;
+}
+.theme-menu.open {
+  transform: translateX(0) !important;
+}
+
+
+/* 13. SerenityOS Theme (90s Unix Aesthetic — Parchment Gray & Terracotta) */
+body.serenity {
+  --bg: #575757; --chrome: #d4d0c8; --surface: #e4e0d8; --editor-bg: #ffffff; --gutter-bg: #e6e2da;
+  --text: #000000; --muted: #4a4845; --line: #808080; --accent: #9a4a24;
+  font-family: Tahoma, "DejaVu Sans", Arial, sans-serif;
+}
+body.serenity.dark {
+  --bg: #2c2b29; --chrome: #4a4742; --surface: #5a5650; --editor-bg: #1e1d1b; --gutter-bg: #2a2825;
+  --text: #f4f1ec; --muted: #ccc6bc; --line: #282623; --accent: #d6855a;
+}
+body.serenity * { backdrop-filter: none !important; border-radius: 0 !important; }
+body.serenity #chrome {
+  border-bottom: 2px solid #404040;
+  box-shadow: inset 1px 1px #eceae4;
+}
+body.serenity .tab,
+body.serenity .icon,
+body.serenity .te-group,
+body.serenity .te-select,
+body.serenity .te-pill,
+body.serenity .te-bg-wrap {
+  border: 2px solid !important;
+  border-color: #ffffff #555555 #555555 #ffffff !important;
+  background: var(--chrome) !important;
+  color: var(--text) !important;
+}
+body.serenity .tab.active,
+body.serenity .te-btn.active,
+body.serenity .te-pill.active,
+body.serenity .dialoghead,
+body.serenity .theme-menu .menu-header {
+  background: linear-gradient(90deg, #9a4a24, #d69d72) !important;
+  color: #ffffff !important;
+}
+body.serenity .dialoghead { margin: -24px -24px 18px; padding: 10px 14px; }
+body.serenity .dialoghead p { color: #ffefe2; }
+body.serenity .theme-menu .menu-item:hover { background: #c7b9ae; color: #000; }
+body.serenity .statusbar { background: var(--chrome); border-top: 2px solid #fff; }

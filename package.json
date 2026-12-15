@@ -1,7 +1,7 @@
 {
   "name": "teos-notepad",
-  "version": "0.1.0",
-  "displayVersion": "0.1 Dev Preview 1",
+  "version": "0.2.0",
+  "displayVersion": "0.2 Release",
   "productName": "TeOS Notepad",
   "desktopName": "teos-notepad",
   "description": "TeOS Notepad — Notepad++ power meets macOS TextEdit ergonomics with 12 TeOS themes",

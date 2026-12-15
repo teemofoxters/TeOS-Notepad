@@ -1,7 +1,7 @@
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
-const ALL_THEMES = ['windows8', 'windows8-reborn', 'classic', 'aero', 'fluent', 'mavericks', 'yosemite', 'macos9', 'ios7', 'ios26', 'blend', 'material'];
+const ALL_THEMES = ['windows8', 'windows8-reborn', 'classic', 'aero', 'fluent', 'mavericks', 'yosemite', 'macos9', 'serenity', 'ios7', 'ios26', 'blend', 'material'];
 const styleData = [
   { id: 'windows8', name: '8 Classic', note: 'Классический Metro · Charms Bar' },
   { id: 'windows8-reborn', name: '8 Reborn', note: 'Плиточный стиль · лёгкий блюр' },
@@ -11,6 +11,7 @@ const styleData = [
   { id: 'mavericks', name: 'OS X Mavericks', note: 'Металлик и Aqua · OS X 10.9' },
   { id: 'yosemite', name: 'OS X Yosemite', note: 'Vibrancy · OS X 10.10' },
   { id: 'macos9', name: 'Mac OS 9', note: 'Классический Platinum · полоски' },
+  { id: 'serenity', name: 'SerenityOS', note: 'Ретро-Unix 90-х · терракотовые заголовки' },
   { id: 'ios7', name: 'iOS 7', note: 'Воздушность · Пункт управления' },
   { id: 'ios26', name: 'iOS 26 · Liquid Glass', note: 'Жидкое стекло вокруг менюшек' },
   { id: 'blend', name: 'Light Design', note: 'Светлая редакционная сетка' },
@@ -18,11 +19,12 @@ const styleData = [
 ];
 
 const state = {
-  appInfo: { productName: 'TeOS Notepad', version: '0.1 Dev Preview 1', platform: 'darwin', codename: 'TeOSNote_mac0x1' },
+  appInfo: { productName: 'TeOS Notepad', version: '0.2 Release', platform: 'darwin', codename: 'linosNEVERcomeback' },
   prefs: {
     lang: 'ru',
     theme: 'blend',
     dark: true,
+    classicBanner: 'Windows 2000 Pro',
     showRuler: true,
     showGutter: true,
     wordWrap: true,
@@ -336,13 +338,17 @@ function applyTheme() {
     document.body.classList.add(`platform-${state.appInfo.platform}`);
   }
   $('#rulerBar').classList.toggle('hidden', !state.prefs.showRuler);
+  if ($('#classicBannerRow')) {
+    $('#classicBannerRow').hidden = theme !== 'classic';
+    $('#classicBannerSelect').value = state.prefs.classicBanner || 'Windows 2000 Pro';
+  }
   applyEditorTypography(activeTab());
   updateHighlightAndGutter();
   updateStatusBar();
 }
 
 function renderStyles() {
-  $('#styles').innerHTML = styleData.map(item => `<button class="stylechoice ${state.prefs.theme === item.id ? 'active' : ''}" data-style="${item.id}"><b>${item.name}</b>${item.note}</button>`).join('');
+  $('#styles').innerHTML = styleData.map(item => `<button class="stylechoice ${item.id === 'legacy' ? 'stylechoice-legacy' : ''} ${state.prefs.theme === item.id ? 'active' : ''}" data-style="${item.id}"><b>${item.name}</b>${item.note}</button>`).join('');
 }
 
 /* ===== Notepad++ Line Operations ===== */
@@ -524,7 +530,9 @@ function renderThemeMenu() {
   if (theme === 'windows8') {
     menu.innerHTML = `<div class="charms-clock"><div class="charms-time">${esc(timeStr)}</div><div class="charms-date">${esc(dateStr)}</div><div class="charms-ver">TeOS Notepad ${esc(ver)}</div></div><div class="charms-rail"><div class="menu-header"><span>Чудо-кнопки</span><button type="button" class="icon small" data-menu-action="close">×</button></div><div class="menu-list">${items.map(renderItem).join('')}</div>${zoomRow}</div>`;
   } else if (theme === 'classic') {
-    menu.innerHTML = `<div class="classic-start-layout"><div class="classic-start-banner"><span>TeOS Notepad <b>${esc(ver)}</b></span></div><div class="classic-start-body"><div class="menu-list">${items.map(renderItem).join('')}</div>${zoomRow}</div></div>`;
+    const raw = state.prefs.classicBanner || 'Windows 2000 Pro';
+    const bannerHtml = raw === '__app__' ? `TeOS Notepad <b>${esc(ver)}</b>` : esc(raw);
+    menu.innerHTML = `<div class="classic-start-layout"><div class="classic-start-banner"><span>${bannerHtml}</span></div><div class="classic-start-body"><div class="menu-list">${items.map(renderItem).join('')}</div>${zoomRow}</div></div>`;
   } else if (theme === 'material') {
     menu.innerHTML = `<div class="menu-header"><span>TeOS Notepad</span><span class="menu-ver">${esc(ver)}</span><button type="button" class="icon small" data-menu-action="close">×</button></div><div class="md3-drawer-cta-wrap"><button type="button" class="md3-expressive-cta" data-menu-action="new"><span>＋</span><span>Новый файл</span></button></div><div class="menu-list">${items.slice(1).map(renderItem).join('')}</div>${zoomRow}`;
   } else if (theme === 'ios7') {
@@ -884,9 +892,20 @@ $('#settingsDialog .settings-tabs').addEventListener('click', e => {
   const btn = e.target.closest('[data-settings-page]');
   if (btn) showSettingsPage(btn.dataset.settingsPage);
 });
-$('#styles').addEventListener('click', e => {
+$('#styles').addEventListener('click', async e => {
   const c = e.target.closest('[data-style]');
   if (!c) return;
+  if (c.dataset.style === 'legacy') {
+    await window.teosNote.showLegacyError();
+    state.prefs.theme = 'blend';
+    state.prefs.dark = false;
+    $('#darkMode').checked = false;
+    applyTheme();
+    renderStyles();
+    queueSaveSession();
+    toast('Откат на Light Design (Notepad++ / TextEdit)');
+    return;
+  }
   state.prefs.theme = c.dataset.style;
   applyTheme();
   renderStyles();
@@ -901,6 +920,7 @@ $('#randomThemeBtn').onclick = () => {
   toast(`Тема: ${styleData.find(s => s.id === state.prefs.theme)?.name}`);
 };
 $('#darkMode').onchange = e => { state.prefs.dark = e.target.checked; applyTheme(); queueSaveSession(); };
+$('#classicBannerSelect').onchange = e => { state.prefs.classicBanner = e.target.value; queueSaveSession(); };
 $('#showRuler').onchange = e => { state.prefs.showRuler = e.target.checked; applyTheme(); queueSaveSession(); };
 $('#showGutter').onchange = e => { state.prefs.showGutter = e.target.checked; applyTheme(); queueSaveSession(); };
 $('#wordWrap').onchange = e => { state.prefs.wordWrap = e.target.checked; applyTheme(); queueSaveSession(); };

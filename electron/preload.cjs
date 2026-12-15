@@ -11,6 +11,7 @@ contextBridge.exposeInMainWorld('teosNote', {
   revealFile: filePath => ipcRenderer.invoke('file:reveal', filePath),
   openExternal: url => ipcRenderer.invoke('shell:open-external', url),
   print: () => ipcRenderer.invoke('app:print'),
+  showLegacyError: () => ipcRenderer.invoke('legacy:unsupported'),
   tabContextMenu: payload => ipcRenderer.send('tab:context-menu', payload),
   onTabAction: cb => ipcRenderer.on('notepad:tab-action', (_e, payload) => cb(payload))
 });

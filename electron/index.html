@@ -190,10 +190,25 @@
         <option value="ja">日本語</option>
       </select>
       <div class="style-header-row">
-        <label class="fieldlabel">Стиль интерфейса (12 тем TeOS)</label>
+        <label class="fieldlabel">Стиль интерфейса (13 тем TeOS)</label>
         <button type="button" id="randomThemeBtn" class="appearance-button">🎲 Случайная</button>
       </div>
       <div id="styles" class="stylechoices"></div>
+      <div id="classicBannerRow" class="classic-banner-row" hidden>
+        <label class="fieldlabel" for="classicBannerSelect">Надпись в меню Win Classic</label>
+        <select id="classicBannerSelect">
+          <option value="Windows 2000 Pro">Windows 2000 Pro</option>
+          <option value="__app__">TeOS Notepad</option>
+          <option value="Windows 95">Windows 95</option>
+          <option value="Windows 98">Windows 98</option>
+          <option value="Windows ME">Windows ME</option>
+          <option value="Windows 2000">Windows 2000</option>
+          <option value="Windows XP">Windows XP</option>
+          <option value="Windows Server 2003">Windows Server 2003</option>
+          <option value="Windows Vista Classic">Windows Vista Classic</option>
+          <option value="Windows 7 Classic">Windows 7 Classic</option>
+        </select>
+      </div>
       <label class="switchrow"><span>Тёмная тема</span> <input id="darkMode" type="checkbox" checked><span class="switch"></span></label>
       <label class="switchrow"><span>Показывать линейку TextEdit</span> <input id="showRuler" type="checkbox" checked><span class="switch"></span></label>
       <label class="switchrow"><span>Показывать номера строк</span> <input id="showGutter" type="checkbox" checked><span class="switch"></span></label>
@@ -205,24 +220,24 @@
         <option value="4">4 пробела</option>
         <option value="8">8 пробелов</option>
       </select>
-      <footer id="settingsFooter">TeOS Notepad 0.1 Dev Preview 1 · Electron</footer>
+      <footer id="settingsFooter">TeOS Notepad 0.2 Release · Electron</footer>
     </section>
 
     <section id="settingsAbout" class="settings-view about-page" hidden>
       <div class="about-mark">TeOS<span>.</span></div>
-      <h3>TeOS Notepad 0.1 Dev Preview 1</h3>
-      <p class="about-lead">Мощный текстовый редактор экосистемы TeOS: функциональность Notepad++ в сочетании с панелью форматирования macOS TextEdit и 12 темами TeOS.</p>
+      <h3>TeOS Notepad 0.2 Release</h3>
+      <p class="about-lead">Мощный текстовый редактор экосистемы TeOS: функциональность Notepad++ в сочетании с панелью форматирования macOS TextEdit и 13 темами TeOS.</p>
       <dl class="about-facts">
-        <div><dt>Версия</dt><dd id="aboutVersion">0.1 Dev Preview 1</dd></div>
+        <div><dt>Версия</dt><dd id="aboutVersion">0.2 Release</dd></div>
         <div><dt>Платформа</dt><dd id="aboutPlatform">—</dd></div>
-        <div><dt>Кодовое имя сборки</dt><dd id="aboutCodename">—</dd></div>
-        <div><dt>Темы</dt><dd>12 тем экосистемы TeOS</dd></div>
+        <div><dt>Кодовое имя сборки</dt><dd id="aboutCodename">linosNEVERcomeback</dd></div>
+        <div><dt>Темы</dt><dd>13 тем экосистемы TeOS</dd></div>
       </dl>
     </section>
 
     <section id="settingsCredits" class="settings-view credits-page" hidden>
       <h3>Благодарности</h3>
-      <p class="about-lead">Люди и ИИ, создавшие TeOS Notepad 0.1 Dev Preview 1.</p>
+      <p class="about-lead">Люди и ИИ, создавшие TeOS Notepad 0.2 Release.</p>
       <div class="credits-grid">
         <div class="credit-card credit-primary">
           <div class="credit-avatar">TF</div>
