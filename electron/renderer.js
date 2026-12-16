@@ -15,16 +15,21 @@ const styleData = [
   { id: 'ios7', name: 'iOS 7', note: 'Воздушность · Пункт управления' },
   { id: 'ios26', name: 'iOS 26 · Liquid Glass', note: 'Жидкое стекло вокруг менюшек' },
   { id: 'blend', name: 'Light Design', note: 'Светлая редакционная сетка' },
-  { id: 'material', name: 'Material Design 3 Expressive', note: 'Google M3 Expressive · живые формы' }
+  { id: 'material', name: 'Material Design 3 Expressive', note: 'Google M3 Expressive · 6 палитр' },
+  { id: 'legacy', name: 'TeOS Legacy', note: 'Невероятная тема · That\'s really an Evolution' }
 ];
 
 const state = {
-  appInfo: { productName: 'TeOS Notepad', version: '0.2 Release', platform: 'darwin', codename: 'linosNEVERcomeback' },
+  appInfo: { productName: 'TeOS Notepad', version: '1.0 (X)', platform: 'darwin', codename: 'TeOS_X_1.0' },
   prefs: {
     lang: 'ru',
     theme: 'blend',
     dark: true,
     classicBanner: 'Windows 2000 Pro',
+    md3Palette: 'violet',
+    ios26IconMode: 'default',
+    ios26IconTint: '#38bdf8',
+    seenWhatsNewX: false,
     showRuler: true,
     showGutter: true,
     wordWrap: true,
@@ -42,6 +47,19 @@ let saveSessionTimer = null;
 const uid = () => Math.random().toString(36).slice(2, 10);
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const activeTab = () => state.tabs.find(t => t.id === state.selectedId) || state.tabs[0];
+const tr = (key, vars = {}) => window.TEOS_NOTE_I18N ? window.TEOS_NOTE_I18N.t(state.prefs.lang || 'ru', key, vars) : key;
+
+function applyI18n() {
+  const lang = state.prefs.lang || 'ru';
+  document.documentElement.lang = lang;
+  $$('[data-i18n]').forEach(el => { el.textContent = tr(el.dataset.i18n); });
+  $$('[data-i18n-placeholder]').forEach(el => { el.placeholder = tr(el.dataset.i18nPlaceholder); });
+  $$('[data-i18n-title]').forEach(el => { el.title = tr(el.dataset.i18nTitle); });
+  if ($('#languageSelect')) $('#languageSelect').value = lang;
+  renderStyles();
+  if (!$('#themeMenu').classList.contains('hidden')) renderThemeMenu();
+  updateStatusBar();
+}
 
 function toast(msg) {
   const el = $('#toast');
@@ -275,7 +293,7 @@ function updateStatusBar() {
     col = before[before.length - 1].length + 1;
   }
   $('#statusPos').textContent = `Ln ${ln}, Col ${col}`;
-  $('#statusStats').textContent = `${text.length} симв. · ${words} слов · ${lines.length} стр.${selLen ? ` · Выд: ${selLen}` : ''}`;
+  $('#statusStats').textContent = `${tr('statsFormat', { chars: text.length, words, lines: lines.length })}${selLen ? ` · Sel: ${selLen}` : ''}`;
   $('#statusWrap').textContent = `Wrap: ${state.prefs.wordWrap ? 'ON' : 'OFF'}`;
   $('#statusEol').textContent = tab.eol === 'CRLF' ? 'CRLF (Win)' : tab.eol === 'CR' ? 'CR (Mac)' : 'LF (Unix)';
   $('#statusEnc').textContent = tab.encoding || 'UTF-8';
@@ -330,6 +348,12 @@ function buildRuler() {
 function applyTheme() {
   const theme = ALL_THEMES.includes(state.prefs.theme) ? state.prefs.theme : 'blend';
   document.body.dataset.theme = theme;
+  const pal = ['violet', 'ocean', 'emerald', 'rose', 'amber', 'mono'].includes(state.prefs.md3Palette) ? state.prefs.md3Palette : 'violet';
+  const iMode = ['default', 'dark', 'clear', 'tinted'].includes(state.prefs.ios26IconMode) ? state.prefs.ios26IconMode : 'default';
+  const iTint = /^#[0-9a-fA-F]{6}$/.test(state.prefs.ios26IconTint || '') ? state.prefs.ios26IconTint : '#38bdf8';
+  document.body.dataset.md3Palette = pal;
+  document.body.dataset.ios26Icons = iMode;
+  document.body.style.setProperty('--ios26-tint', iTint);
   document.body.classList.toggle('dark', !!state.prefs.dark);
   document.body.classList.remove(...ALL_THEMES);
   document.body.classList.add(theme);
@@ -342,13 +366,28 @@ function applyTheme() {
     $('#classicBannerRow').hidden = theme !== 'classic';
     $('#classicBannerSelect').value = state.prefs.classicBanner || 'Windows 2000 Pro';
   }
+  if ($('#md3PaletteRow')) {
+    $('#md3PaletteRow').hidden = theme !== 'material';
+    $$('#md3PaletteChoices [data-md3-palette]').forEach(btn => btn.classList.toggle('active', btn.dataset.md3Palette === pal));
+  }
+  if ($('#ios26IconRow')) {
+    $('#ios26IconRow').hidden = theme !== 'ios26';
+    $$('#ios26IconChoices [data-ios26-mode]').forEach(btn => btn.classList.toggle('active', btn.dataset.ios26Mode === iMode));
+    if ($('#ios26TintRow')) $('#ios26TintRow').hidden = iMode !== 'tinted';
+    if ($('#ios26TintColor')) $('#ios26TintColor').value = iTint;
+  }
+  applyI18n();
   applyEditorTypography(activeTab());
   updateHighlightAndGutter();
   updateStatusBar();
 }
 
 function renderStyles() {
-  $('#styles').innerHTML = styleData.map(item => `<button class="stylechoice ${item.id === 'legacy' ? 'stylechoice-legacy' : ''} ${state.prefs.theme === item.id ? 'active' : ''}" data-style="${item.id}"><b>${item.name}</b>${item.note}</button>`).join('');
+  $('#styles').innerHTML = styleData.map(item => {
+    const key = `themeNote_${item.id}`;
+    const note = tr(key) !== key ? tr(key) : item.note;
+    return `<button class="stylechoice ${item.id === 'legacy' ? 'stylechoice-legacy' : ''} ${state.prefs.theme === item.id ? 'active' : ''}" data-style="${item.id}"><b>${esc(item.name)}</b>${esc(note)}</button>`;
+  }).join('');
 }
 
 /* ===== Notepad++ Line Operations ===== */
@@ -499,44 +538,45 @@ function renderThemeMenu() {
   const k = state.appInfo.platform === 'darwin' ? '⌘' : 'Ctrl+';
   const ver = state.appInfo.version || '0.1 Dev Preview 1';
   const now = new Date();
-  const timeStr = new Intl.DateTimeFormat('ru', { hour: '2-digit', minute: '2-digit' }).format(now);
-  const dateStr = new Intl.DateTimeFormat('ru', { weekday: 'long', day: 'numeric', month: 'long' }).format(now);
+  const locale = tr('locale') || 'ru';
+  const timeStr = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(now);
+  const dateStr = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long' }).format(now);
 
   const items = [
-    { action: 'new', icon: '＋', label: 'Новый файл', key: `${k}N` },
-    { action: 'open', icon: '📂', label: 'Открыть…', key: `${k}O` },
-    { action: 'save', icon: '💾', label: 'Сохранить', key: `${k}S` },
-    { action: 'save-as', icon: '✎', label: 'Сохранить как…', key: `⇧${k}S` },
+    { action: 'new', icon: '＋', label: tr('newFile'), key: `${k}N` },
+    { action: 'open', icon: '📂', label: tr('openEllipsis'), key: `${k}O` },
+    { action: 'save', icon: '💾', label: tr('save'), key: `${k}S` },
+    { action: 'save-as', icon: '✎', label: tr('saveAs'), key: `⇧${k}S` },
     { sep: true },
-    { action: 'find', icon: '⌕', label: 'Найти и заменить', key: `${k}F` },
-    { action: 'goto', icon: '↳', label: 'Перейти к строке…', key: `${k}G` },
-    { action: 'dup-line', icon: '⧉', label: 'Дублировать строку', key: `${k}D` },
-    { action: 'sort-asc', icon: '⇅', label: 'Сортировать строки А→Я', key: '' },
-    { action: 'dedup', icon: '≠', label: 'Удалить дубликаты строк', key: '' },
-    { action: 'trim', icon: '✂', label: 'Убрать пробелы в конце', key: '' },
-    { action: 'upper', icon: 'AA', label: 'Выделение в ВЕРХНИЙ', key: '' },
-    { action: 'lower', icon: 'aa', label: 'Выделение в нижний', key: '' },
+    { action: 'find', icon: '⌕', label: tr('findReplace'), key: `${k}F` },
+    { action: 'goto', icon: '↳', label: tr('gotoLine'), key: `${k}G` },
+    { action: 'dup-line', icon: '⧉', label: tr('dupLine'), key: `${k}D` },
+    { action: 'sort-asc', icon: '⇅', label: tr('sortAsc'), key: '' },
+    { action: 'dedup', icon: '≠', label: tr('dedupLines'), key: '' },
+    { action: 'trim', icon: '✂', label: tr('trimTrailing'), key: '' },
+    { action: 'upper', icon: 'AA', label: tr('toUpper'), key: '' },
+    { action: 'lower', icon: 'aa', label: tr('toLower'), key: '' },
     { sep: true },
-    { action: 'print', icon: '⎙', label: 'Печать', key: `${k}P` },
-    { action: 'settings', icon: '⚙', label: 'Настройки и темы', key: `${k},` },
-    { action: 'credits', icon: '★', label: 'Благодарности', key: '' }
+    { action: 'print', icon: '⎙', label: tr('print'), key: `${k}P` },
+    { action: 'settings', icon: '⚙', label: tr('settingsAndThemes'), key: `${k},` },
+    { action: 'credits', icon: '★', label: tr('credits'), key: '' }
   ];
   const renderItem = it => it.sep
     ? '<div class="menu-sep"></div>'
     : `<button type="button" class="menu-item" data-menu-action="${it.action}"><span class="menu-icon">${it.icon}</span><span class="menu-label">${esc(it.label)}</span>${it.key ? `<kbd class="menu-key">${esc(it.key)}</kbd>` : ''}</button>`;
 
-  const zoomRow = `<div class="menu-zoom-row"><span>Масштаб</span><div class="menu-zoom-btns"><button type="button" data-menu-action="zoom-out">−</button><button type="button" data-menu-action="zoom-reset">${state.zoom}%</button><button type="button" data-menu-action="zoom-in">＋</button></div></div>`;
+  const zoomRow = `<div class="menu-zoom-row"><span>${esc(tr('zoom'))}</span><div class="menu-zoom-btns"><button type="button" data-menu-action="zoom-out">−</button><button type="button" data-menu-action="zoom-reset">${state.zoom}%</button><button type="button" data-menu-action="zoom-in">＋</button></div></div>`;
 
   if (theme === 'windows8') {
-    menu.innerHTML = `<div class="charms-clock"><div class="charms-time">${esc(timeStr)}</div><div class="charms-date">${esc(dateStr)}</div><div class="charms-ver">TeOS Notepad ${esc(ver)}</div></div><div class="charms-rail"><div class="menu-header"><span>Чудо-кнопки</span><button type="button" class="icon small" data-menu-action="close">×</button></div><div class="menu-list">${items.map(renderItem).join('')}</div>${zoomRow}</div>`;
+    menu.innerHTML = `<div class="charms-clock"><div class="charms-time">${esc(timeStr)}</div><div class="charms-date">${esc(dateStr)}</div><div class="charms-ver">TeOS Notepad ${esc(ver)}</div></div><div class="charms-rail"><div class="menu-header"><span>${esc(tr('charmsTitle'))}</span><button type="button" class="icon small" data-menu-action="close">×</button></div><div class="menu-list">${items.map(renderItem).join('')}</div>${zoomRow}</div>`;
   } else if (theme === 'classic') {
     const raw = state.prefs.classicBanner || 'Windows 2000 Pro';
     const bannerHtml = raw === '__app__' ? `TeOS Notepad <b>${esc(ver)}</b>` : esc(raw);
     menu.innerHTML = `<div class="classic-start-layout"><div class="classic-start-banner"><span>${bannerHtml}</span></div><div class="classic-start-body"><div class="menu-list">${items.map(renderItem).join('')}</div>${zoomRow}</div></div>`;
   } else if (theme === 'material') {
-    menu.innerHTML = `<div class="menu-header"><span>TeOS Notepad</span><span class="menu-ver">${esc(ver)}</span><button type="button" class="icon small" data-menu-action="close">×</button></div><div class="md3-drawer-cta-wrap"><button type="button" class="md3-expressive-cta" data-menu-action="new"><span>＋</span><span>Новый файл</span></button></div><div class="menu-list">${items.slice(1).map(renderItem).join('')}</div>${zoomRow}`;
+    menu.innerHTML = `<div class="menu-header"><span>TeOS Notepad</span><span class="menu-ver">${esc(ver)}</span><button type="button" class="icon small" data-menu-action="close">×</button></div><div class="md3-drawer-cta-wrap"><button type="button" class="md3-expressive-cta" data-menu-action="new"><span>＋</span><span>${esc(tr('newFile'))}</span></button></div><div class="menu-list">${items.slice(1).map(renderItem).join('')}</div>${zoomRow}`;
   } else if (theme === 'ios7') {
-    menu.innerHTML = `<div class="menu-header"><span>Пункт управления</span><span class="menu-ver">${esc(ver)}</span><button type="button" class="icon small" data-menu-action="close">×</button></div><div class="ios7-cc-toggles"><button type="button" class="ios7-cc-circle" data-menu-action="new">＋</button><button type="button" class="ios7-cc-circle" data-menu-action="open">📂</button><button type="button" class="ios7-cc-circle" data-menu-action="save">💾</button><button type="button" class="ios7-cc-circle" data-menu-action="find">⌕</button><button type="button" class="ios7-cc-circle" data-menu-action="settings">⚙</button></div><div class="menu-list">${items.map(renderItem).join('')}</div>${zoomRow}`;
+    menu.innerHTML = `<div class="menu-header"><span>${esc(tr('ccTitle'))}</span><span class="menu-ver">${esc(ver)}</span><button type="button" class="icon small" data-menu-action="close">×</button></div><div class="ios7-cc-toggles"><button type="button" class="ios7-cc-circle" data-menu-action="new">＋</button><button type="button" class="ios7-cc-circle" data-menu-action="open">📂</button><button type="button" class="ios7-cc-circle" data-menu-action="save">💾</button><button type="button" class="ios7-cc-circle" data-menu-action="find">⌕</button><button type="button" class="ios7-cc-circle" data-menu-action="settings">⚙</button></div><div class="menu-list">${items.map(renderItem).join('')}</div>${zoomRow}`;
   } else {
     menu.innerHTML = `<div class="menu-header"><span>TeOS Notepad</span><span class="menu-ver">${esc(ver)}</span><button type="button" class="icon small" data-menu-action="close">×</button></div><div class="menu-list">${items.map(renderItem).join('')}</div>${zoomRow}`;
   }
@@ -921,12 +961,124 @@ $('#randomThemeBtn').onclick = () => {
 };
 $('#darkMode').onchange = e => { state.prefs.dark = e.target.checked; applyTheme(); queueSaveSession(); };
 $('#classicBannerSelect').onchange = e => { state.prefs.classicBanner = e.target.value; queueSaveSession(); };
+$('#md3PaletteChoices').addEventListener('click', e => {
+  const btn = e.target.closest('[data-md3-palette]');
+  if (!btn) return;
+  state.prefs.md3Palette = btn.dataset.md3Palette;
+  applyTheme();
+  queueSaveSession();
+});
+$('#ios26IconChoices').addEventListener('click', e => {
+  const btn = e.target.closest('[data-ios26-mode]');
+  if (!btn) return;
+  state.prefs.ios26IconMode = btn.dataset.ios26Mode;
+  applyTheme();
+  queueSaveSession();
+});
+$('#ios26TintColor').addEventListener('input', e => {
+  state.prefs.ios26IconMode = 'tinted';
+  state.prefs.ios26IconTint = e.target.value;
+  applyTheme();
+  queueSaveSession();
+});
+$('#ios26TintSwatches').addEventListener('click', e => {
+  const sw = e.target.closest('[data-tint]');
+  if (!sw) return;
+  state.prefs.ios26IconMode = 'tinted';
+  state.prefs.ios26IconTint = sw.dataset.tint;
+  applyTheme();
+  queueSaveSession();
+});
+
+/* TeOS Profile (.teosprofile) Export / Import */
+$('#exportTeosProfileBtn').onclick = () => {
+  const payload = {
+    format: 'teosprofile',
+    schemaVersion: 1,
+    exportedAt: new Date().toISOString(),
+    sourceApp: 'TeOS Notepad',
+    sourceVersion: state.appInfo.version || '1.0 (X)',
+    preferences: { ...state.prefs }
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'teos-notepad-profile.teosprofile';
+  link.click();
+  URL.revokeObjectURL(link.href);
+  toast(tr('toastProfileExported'));
+};
+$('#importTeosProfileBtn').onclick = () => $('#importTeosProfileFile').click();
+$('#importTeosProfileFile').addEventListener('change', async e => {
+  const file = e.target.files?.[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    const incoming = parsed?.preferences && typeof parsed.preferences === 'object' ? parsed.preferences : parsed;
+    const allowed = ['lang', 'theme', 'dark', 'classicBanner', 'md3Palette', 'ios26IconMode', 'ios26IconTint', 'showRuler', 'showGutter', 'wordWrap', 'syntaxHighlight', 'tabSize'];
+    for (const k of allowed) {
+      if (incoming[k] !== undefined) {
+        if (k === 'theme' && !ALL_THEMES.includes(incoming[k])) continue;
+        state.prefs[k] = incoming[k];
+      }
+    }
+    applyTheme();
+    renderStyles();
+    if ($('#settingsDialog').open) openSettings('general');
+    queueSaveSession();
+    toast(tr('toastProfileImported'));
+  } catch {
+    toast(tr('toastProfileError'));
+  }
+});
+
+/* What's New in X Dialog */
+function renderWhatsNewThemes() {
+  const grid = $('#whatsNewThemeGrid');
+  if (!grid) return;
+  grid.innerHTML = styleData.filter(s => s.id !== 'legacy').map(s => `<button type="button" class="whats-new-chip ${state.prefs.theme === s.id ? 'active' : ''}" data-wn-theme="${s.id}">${esc(s.name)}</button>`).join('');
+}
+function openWhatsNew() {
+  renderWhatsNewThemes();
+  if (!$('#whatsNewDialog').open) $('#whatsNewDialog').showModal();
+}
+function closeWhatsNew() {
+  state.prefs.seenWhatsNewX = true;
+  queueSaveSession();
+  if ($('#whatsNewDialog').open) $('#whatsNewDialog').close();
+}
+$('#openWhatsNewBtn').onclick = () => { $('#settingsDialog').close(); openWhatsNew(); };
+$('#closeWhatsNew').onclick = closeWhatsNew;
+$('#startUsingXBtn').onclick = closeWhatsNew;
+$('#whatsNewDialog').addEventListener('click', e => { if (e.target === $('#whatsNewDialog')) closeWhatsNew(); });
+$('#whatsNewThemeGrid').addEventListener('click', e => {
+  const chip = e.target.closest('[data-wn-theme]');
+  if (!chip) return;
+  state.prefs.theme = chip.dataset.wnTheme;
+  applyTheme();
+  renderWhatsNewThemes();
+  queueSaveSession();
+});
 $('#showRuler').onchange = e => { state.prefs.showRuler = e.target.checked; applyTheme(); queueSaveSession(); };
 $('#showGutter').onchange = e => { state.prefs.showGutter = e.target.checked; applyTheme(); queueSaveSession(); };
 $('#wordWrap').onchange = e => { state.prefs.wordWrap = e.target.checked; applyTheme(); queueSaveSession(); };
 $('#syntaxHighlight').onchange = e => { state.prefs.syntaxHighlight = e.target.checked; applyTheme(); queueSaveSession(); };
 $('#tabSizeSelect').onchange = e => { state.prefs.tabSize = Number(e.target.value) || 2; queueSaveSession(); };
-$('#languageSelect').onchange = e => { state.prefs.lang = e.target.value; queueSaveSession(); toast('Язык сохранён'); };
+$('#languageSelect').onchange = e => { state.prefs.lang = e.target.value; applyI18n(); queueSaveSession(); toast(tr('toastLangSaved')); };
+let aboutTapCount = 0;
+let aboutTapTimer = null;
+$('#aboutMark').onclick = () => {
+  aboutTapCount += 1;
+  clearTimeout(aboutTapTimer);
+  aboutTapTimer = setTimeout(() => { aboutTapCount = 0; }, 1600);
+  if (aboutTapCount >= 5) {
+    aboutTapCount = 0;
+    $('#insiderBadge').textContent = 'TeOS Notepad X RELEASE!!!';
+    $('#insiderBadge').hidden = false;
+    toast('TeOS Notepad X RELEASE!!! 🏆');
+  }
+};
 $('#settingsCredits').addEventListener('click', e => {
   const link = e.target.closest('[data-open-url]');
   if (link) window.teosNote.openExternal(link.dataset.openUrl);
@@ -994,4 +1146,5 @@ document.addEventListener('keydown', e => {
   }
   applyTheme();
   renderTabs();
+  if (!state.prefs.seenWhatsNewX) openWhatsNew();
 })();

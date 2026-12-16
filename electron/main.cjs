@@ -4,8 +4,8 @@ const fs = require('node:fs');
 const packageInfo = require('../package.json');
 
 const PRODUCT_NAME = 'TeOS Notepad';
-const DISPLAY_VERSION = packageInfo.displayVersion || '0.2 Release';
-const BUILD_CODENAME = 'linosNEVERcomeback';
+const DISPLAY_VERSION = packageInfo.displayVersion || '1.0 (X)';
+const BUILD_CODENAME = 'TeOS_X_1.0';
 
 app.setName(PRODUCT_NAME);
 if (process.platform === 'win32') app.setAppUserModelId('com.teos.notepad');

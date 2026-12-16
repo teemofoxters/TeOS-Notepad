@@ -11,12 +11,12 @@
   <header id="chrome">
     <div class="tabsline">
       <div id="tabs" role="tablist"></div>
-      <button class="icon newtab" id="newTab" title="Новый файл (⌘N)">＋</button>
-      <button class="icon" id="openBtn" title="Открыть файл (⌘O)">📂</button>
-      <button class="icon" id="saveBtn" title="Сохранить (⌘S)">💾</button>
-      <button class="icon" id="findBtn" title="Найти и заменить (⌘F)">⌕</button>
-      <button class="icon" id="settingsBtn" title="Настройки (⌘,)">⚙</button>
-      <button class="icon menu" id="menuBtn" title="Меню">☰</button>
+      <button class="icon newtab" id="newTab" data-i18n-title="newFile" title="Новый файл (⌘N)">＋</button>
+      <button class="icon" id="openBtn" data-i18n-title="openFile" title="Открыть файл (⌘O)">📂</button>
+      <button class="icon" id="saveBtn" data-i18n-title="save" title="Сохранить (⌘S)">💾</button>
+      <button class="icon" id="findBtn" data-i18n-title="findReplace" title="Найти и заменить (⌘F)">⌕</button>
+      <button class="icon" id="settingsBtn" data-i18n-title="settings" title="Настройки (⌘,)">⚙</button>
+      <button class="icon menu" id="menuBtn" data-i18n-title="menu" title="Меню">☰</button>
     </div>
 
     <!-- macOS TextEdit-inspired Formatting Toolbar -->
@@ -80,10 +80,10 @@
       </div>
 
       <select id="fmtList" class="te-select te-list" title="Списки">
-        <option value="">☰ Список</option>
-        <option value="bullet">• Маркеры</option>
-        <option value="number">1. Нумерация</option>
-        <option value="check">☐ Чеклист</option>
+        <option value="" data-i18n="listOpt">☰ Список</option>
+        <option value="bullet" data-i18n="listBullet">• Маркеры</option>
+        <option value="number" data-i18n="listNumber">1. Нумерация</option>
+        <option value="check" data-i18n="listCheck">☐ Чеклист</option>
       </select>
 
       <select id="fmtLineHeight" class="te-select te-lh" title="Межстрочный интервал">
@@ -109,17 +109,17 @@
   <!-- Notepad++ Find & Replace Bar -->
   <div id="findBar" class="find-bar hidden" role="search">
     <div class="find-row">
-      <input id="findInput" type="search" placeholder="Найти…">
+      <input id="findInput" type="search" data-i18n-placeholder="findPlaceholder" placeholder="Найти…">
       <span id="findCount" class="find-count">0 / 0</span>
-      <button type="button" class="te-btn" id="findCase" title="Учитывать регистр">Aa</button>
-      <button type="button" class="te-btn" id="findRegex" title="Регулярные выражения">.*</button>
-      <button type="button" class="te-btn" id="findWord" title="Слово целиком">ab</button>
-      <button type="button" class="icon small" id="findPrev" title="Предыдущее">↑</button>
-      <button type="button" class="icon small" id="findNext" title="Следующее">↓</button>
-      <input id="replaceInput" type="text" placeholder="Заменить на…">
-      <button type="button" class="te-pill" id="replaceOne">Заменить</button>
-      <button type="button" class="te-pill" id="replaceAll">Все</button>
-      <button type="button" class="icon small" id="findClose" title="Закрыть (Esc)">×</button>
+      <button type="button" class="te-btn" id="findCase" title="Aa">Aa</button>
+      <button type="button" class="te-btn" id="findRegex" title="Regex">.*</button>
+      <button type="button" class="te-btn" id="findWord" title="Word">ab</button>
+      <button type="button" class="icon small" id="findPrev">↑</button>
+      <button type="button" class="icon small" id="findNext">↓</button>
+      <input id="replaceInput" type="text" data-i18n-placeholder="replacePlaceholder" placeholder="Заменить на…">
+      <button type="button" class="te-pill" id="replaceOne" data-i18n="replaceOne">Заменить</button>
+      <button type="button" class="te-pill" id="replaceAll" data-i18n="replaceAll">Все</button>
+      <button type="button" class="icon small" id="findClose">×</button>
     </div>
   </div>
 
@@ -129,14 +129,14 @@
       <div id="gutter" class="gutter" aria-hidden="true">1</div>
       <div class="code-stack">
         <pre id="highlightLayer" class="highlight-layer" aria-hidden="true"></pre>
-        <textarea id="codeEditor" class="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Начните печатать или перетащите сюда файл…"></textarea>
+        <textarea id="codeEditor" class="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-i18n-placeholder="editorPlaceholder" placeholder="Начните печатать или перетащите сюда файл…"></textarea>
       </div>
     </section>
     <section id="richPane" class="rich-pane hidden">
       <div id="richEditor" class="rich-editor" contenteditable="true" spellcheck="true"></div>
     </section>
     <aside id="previewPane" class="preview-pane hidden">
-      <div class="preview-head"><span>Предпросмотр</span><button type="button" class="icon small" id="closePreview">×</button></div>
+      <div class="preview-head"><span data-i18n="preview">Предпросмотр</span><button type="button" class="icon small" id="closePreview">×</button></div>
       <div id="previewContent" class="preview-content"></div>
     </aside>
   </main>
@@ -172,16 +172,16 @@
   <!-- Slide-Out Settings Sheet (TeOS Browser Style) -->
   <dialog id="settingsDialog">
     <div class="dialoghead">
-      <div><h2>Настройки</h2><p>Персонализируйте TeOS Notepad</p></div>
+      <div><h2 data-i18n="settings">Настройки</h2><p data-i18n="settingsSubtitle">Персонализируйте TeOS Notepad</p></div>
       <button class="icon" id="closeSettings">×</button>
     </div>
     <nav class="settings-tabs">
-      <button class="active" data-settings-page="general">Общие</button>
-      <button data-settings-page="about">О программе</button>
-      <button data-settings-page="credits">Благодарности</button>
+      <button class="active" data-settings-page="general" data-i18n="tabGeneral">Общие</button>
+      <button data-settings-page="about" data-i18n="tabAbout">О программе</button>
+      <button data-settings-page="credits" data-i18n="tabCredits">Благодарности</button>
     </nav>
     <section id="settingsGeneral" class="settings-view">
-      <label class="fieldlabel" for="languageSelect">Язык интерфейса</label>
+      <label class="fieldlabel" for="languageSelect" data-i18n="languageLabel">Язык интерфейса</label>
       <select id="languageSelect">
         <option value="ru">Русский</option>
         <option value="en">English</option>
@@ -190,12 +190,12 @@
         <option value="ja">日本語</option>
       </select>
       <div class="style-header-row">
-        <label class="fieldlabel">Стиль интерфейса (13 тем TeOS)</label>
-        <button type="button" id="randomThemeBtn" class="appearance-button">🎲 Случайная</button>
+        <label class="fieldlabel" data-i18n="styleLabel">Стиль интерфейса (13 тем TeOS)</label>
+        <button type="button" id="randomThemeBtn" class="appearance-button" data-i18n="randomBtn">🎲 Случайная</button>
       </div>
       <div id="styles" class="stylechoices"></div>
       <div id="classicBannerRow" class="classic-banner-row" hidden>
-        <label class="fieldlabel" for="classicBannerSelect">Надпись в меню Win Classic</label>
+        <label class="fieldlabel" for="classicBannerSelect" data-i18n="classicBannerLabel">Надпись в меню Win Classic</label>
         <select id="classicBannerSelect">
           <option value="Windows 2000 Pro">Windows 2000 Pro</option>
           <option value="__app__">TeOS Notepad</option>
@@ -209,78 +209,150 @@
           <option value="Windows 7 Classic">Windows 7 Classic</option>
         </select>
       </div>
-      <label class="switchrow"><span>Тёмная тема</span> <input id="darkMode" type="checkbox" checked><span class="switch"></span></label>
-      <label class="switchrow"><span>Показывать линейку TextEdit</span> <input id="showRuler" type="checkbox" checked><span class="switch"></span></label>
-      <label class="switchrow"><span>Показывать номера строк</span> <input id="showGutter" type="checkbox" checked><span class="switch"></span></label>
-      <label class="switchrow"><span>Перенос длинных строк (Word Wrap)</span> <input id="wordWrap" type="checkbox" checked><span class="switch"></span></label>
-      <label class="switchrow"><span>Подсветка синтаксиса (Notepad++)</span> <input id="syntaxHighlight" type="checkbox" checked><span class="switch"></span></label>
-      <label class="fieldlabel" for="tabSizeSelect">Размер табуляции (пробелов)</label>
+      <div id="md3PaletteRow" class="md3-palette-row" hidden>
+        <label class="fieldlabel" data-i18n="md3PaletteLabel">Цветовая палитра Material Design 3</label>
+        <div id="md3PaletteChoices" class="md3-palette-choices">
+          <button type="button" class="md3-pal-btn" data-md3-palette="violet"><span style="background:#6750a4"></span><em data-i18n="palViolet" style="font-style:normal">Лаванда</em></button>
+          <button type="button" class="md3-pal-btn" data-md3-palette="ocean"><span style="background:#0061a4"></span><em data-i18n="palOcean" style="font-style:normal">Океан</em></button>
+          <button type="button" class="md3-pal-btn" data-md3-palette="emerald"><span style="background:#2b6b3e"></span><em data-i18n="palEmerald" style="font-style:normal">Изумруд</em></button>
+          <button type="button" class="md3-pal-btn" data-md3-palette="rose"><span style="background:#9c3959"></span><em data-i18n="palRose" style="font-style:normal">Роза</em></button>
+          <button type="button" class="md3-pal-btn" data-md3-palette="amber"><span style="background:#8c4f00"></span><em data-i18n="palAmber" style="font-style:normal">Янтарь</em></button>
+          <button type="button" class="md3-pal-btn" data-md3-palette="mono"><span style="background:#46464f"></span><em data-i18n="palMono" style="font-style:normal">Графит</em></button>
+        </div>
+      </div>
+      <div id="ios26IconRow" class="ios26-icon-row" hidden>
+        <label class="fieldlabel" data-i18n="ios26IconLabel">Стиль иконок iOS 26 · Liquid Glass</label>
+        <div id="ios26IconChoices" class="md3-palette-choices">
+          <button type="button" class="md3-pal-btn" data-ios26-mode="default"><span style="background:linear-gradient(135deg,#34c759,#007aff)"></span><em data-i18n="ios26Default" style="font-style:normal">Обычные</em></button>
+          <button type="button" class="md3-pal-btn" data-ios26-mode="dark"><span style="background:#1c1f26"></span><em data-i18n="ios26Dark" style="font-style:normal">Тёмные</em></button>
+          <button type="button" class="md3-pal-btn" data-ios26-mode="clear"><span style="background:rgba(255,255,255,0.65);border:1px solid #94a3b8"></span><em data-i18n="ios26Clear" style="font-style:normal">Прозрачные</em></button>
+          <button type="button" class="md3-pal-btn" data-ios26-mode="tinted"><span style="background:var(--ios26-tint,#38bdf8)"></span><em data-i18n="ios26Tinted" style="font-style:normal">Цветные</em></button>
+        </div>
+        <div id="ios26TintRow" class="ios26-tint-row">
+          <label class="color-control"><input id="ios26TintColor" type="color" value="#38bdf8"><span data-i18n="ios26TintColor">Цвет иконок</span></label>
+          <div id="ios26TintSwatches" class="ios26-swatches">
+            <button type="button" class="ios26-swatch" data-tint="#38bdf8" style="background:#38bdf8"></button>
+            <button type="button" class="ios26-swatch" data-tint="#a855f7" style="background:#a855f7"></button>
+            <button type="button" class="ios26-swatch" data-tint="#fb7185" style="background:#fb7185"></button>
+            <button type="button" class="ios26-swatch" data-tint="#34d399" style="background:#34d399"></button>
+            <button type="button" class="ios26-swatch" data-tint="#fbbf24" style="background:#fbbf24"></button>
+            <button type="button" class="ios26-swatch" data-tint="#f8fafc" style="background:#f8fafc"></button>
+          </div>
+        </div>
+      </div>
+      <label class="switchrow"><span data-i18n="darkMode">Тёмная тема</span> <input id="darkMode" type="checkbox" checked><span class="switch"></span></label>
+      <label class="switchrow"><span data-i18n="showRuler">Показывать линейку TextEdit</span> <input id="showRuler" type="checkbox" checked><span class="switch"></span></label>
+      <label class="switchrow"><span data-i18n="showGutter">Показывать номера строк</span> <input id="showGutter" type="checkbox" checked><span class="switch"></span></label>
+      <label class="switchrow"><span data-i18n="wordWrap">Перенос длинных строк (Word Wrap)</span> <input id="wordWrap" type="checkbox" checked><span class="switch"></span></label>
+      <label class="switchrow"><span data-i18n="syntaxHighlight">Подсветка синтаксиса (Notepad++)</span> <input id="syntaxHighlight" type="checkbox" checked><span class="switch"></span></label>
+      <label class="fieldlabel" for="tabSizeSelect" data-i18n="tabSizeLabel">Размер табуляции (пробелов)</label>
       <select id="tabSizeSelect">
-        <option value="2" selected>2 пробела</option>
-        <option value="4">4 пробела</option>
-        <option value="8">8 пробелов</option>
+        <option value="2" selected data-i18n="spaces2">2 пробела</option>
+        <option value="4" data-i18n="spaces4">4 пробела</option>
+        <option value="8" data-i18n="spaces8">8 пробелов</option>
       </select>
-      <footer id="settingsFooter">TeOS Notepad 0.2 Release · Electron</footer>
+      <div class="profile-transfer-card">
+        <div>
+          <b data-i18n="profileTransferTitle">Профиль TeOS (.teosprofile)</b>
+          <p data-i18n="profileTransferDesc">Переносите тему, палитру MD3, стиль иконок iOS 26 и настройки между TeOS Browser и TeOS Notepad.</p>
+        </div>
+        <div class="profile-transfer-actions">
+          <button type="button" id="exportTeosProfileBtn" class="appearance-button" data-i18n="exportProfileBtn">⬇ Экспорт .teosprofile</button>
+          <button type="button" id="importTeosProfileBtn" class="appearance-button" data-i18n="importProfileBtn">⬆ Импорт .teosprofile</button>
+          <input id="importTeosProfileFile" type="file" accept=".teosprofile,application/json" hidden>
+        </div>
+      </div>
+      <footer id="settingsFooter">TeOS Notepad 1.0 (X) · Electron</footer>
     </section>
 
     <section id="settingsAbout" class="settings-view about-page" hidden>
-      <div class="about-mark">TeOS<span>.</span></div>
-      <h3>TeOS Notepad 0.2 Release</h3>
-      <p class="about-lead">Мощный текстовый редактор экосистемы TeOS: функциональность Notepad++ в сочетании с панелью форматирования macOS TextEdit и 13 темами TeOS.</p>
+      <div class="about-mark" id="aboutMark" title="TeOS">TeOS<span>.</span></div>
+      <span id="insiderBadge" class="insider-badge" hidden>TeOS Notepad X RELEASE!!!</span>
+      <h3>TeOS Notepad 1.0 (X)</h3>
+      <p class="about-lead" data-i18n="aboutLead">Мощный текстовый редактор экосистемы TeOS: функциональность Notepad++ в сочетании с панелью форматирования macOS TextEdit и 13 переработанными темами TeOS X.</p>
       <dl class="about-facts">
-        <div><dt>Версия</dt><dd id="aboutVersion">0.2 Release</dd></div>
-        <div><dt>Платформа</dt><dd id="aboutPlatform">—</dd></div>
-        <div><dt>Кодовое имя сборки</dt><dd id="aboutCodename">linosNEVERcomeback</dd></div>
-        <div><dt>Темы</dt><dd>13 тем экосистемы TeOS</dd></div>
+        <div><dt data-i18n="aboutVersion">Версия</dt><dd id="aboutVersion">1.0 (X)</dd></div>
+        <div><dt data-i18n="aboutPlatform">Платформа</dt><dd id="aboutPlatform">—</dd></div>
+        <div><dt data-i18n="aboutCodename">Кодовое имя сборки</dt><dd id="aboutCodename">TeOS_X_1.0</dd></div>
+        <div><dt data-i18n="aboutThemes">Темы</dt><dd data-i18n="aboutThemesVal">13 эпох TeOS X + палитры MD3 и iOS 26</dd></div>
       </dl>
+      <div class="about-actions">
+        <button type="button" id="openWhatsNewBtn" class="appearance-button" data-i18n="openWhatsNewBtn">✨ Что нового в 1.0 (X)</button>
+      </div>
     </section>
 
     <section id="settingsCredits" class="settings-view credits-page" hidden>
-      <h3>Благодарности</h3>
-      <p class="about-lead">Люди и ИИ, создавшие TeOS Notepad 0.2 Release.</p>
+      <h3 data-i18n="tabCredits">Благодарности</h3>
+      <p class="about-lead" data-i18n="creditsLead">Люди и ИИ, создавшие TeOS Notepad 1.0 (X).</p>
       <div class="credits-grid">
         <div class="credit-card credit-primary">
           <div class="credit-avatar">TF</div>
           <div class="credit-body">
             <div class="credit-name">Teemo Foxters</div>
-            <div class="credit-role">Создатель и автор экосистемы TeOS</div>
+            <div class="credit-role" data-i18n="creditCreatorRole">Создатель и автор экосистемы TeOS</div>
             <button type="button" class="credit-link" data-open-url="https://t.me/TeemoFoxters">TG: @TeemoFoxters ↗</button>
           </div>
         </div>
         <div class="credit-card">
           <div class="credit-avatar">AI</div>
           <div class="credit-body">
-            <div class="credit-name">Codex и Antigravity</div>
-            <div class="credit-sub">GPT6 Sol и Gemini 4 Neon</div>
-            <div class="credit-role">Разработка, дизайн и архитектура</div>
+            <div class="credit-name">Codex &amp; Antigravity</div>
+            <div class="credit-sub">GPT6 Sol &amp; Gemini 4 Neon</div>
+            <div class="credit-role" data-i18n="creditAiRole">Разработка, дизайн и архитектура</div>
           </div>
         </div>
         <div class="credit-card">
           <div class="credit-avatar">QT</div>
           <div class="credit-body">
             <div class="credit-name">Qwertyks_Tech</div>
-            <div class="credit-role">За некоторые идеи</div>
+            <div class="credit-role" data-i18n="creditIdeasRole">За некоторые идеи</div>
           </div>
         </div>
         <div class="credit-card credit-fun">
           <div class="credit-avatar">✨</div>
           <div class="credit-body">
             <div class="credit-name">Виола Фрамитова</div>
-            <div class="credit-role">За существование ✨</div>
+            <div class="credit-role" data-i18n="creditViolaRole">За существование ✨</div>
           </div>
         </div>
       </div>
     </section>
   </dialog>
 
+  <!-- What's New in X First-Launch Modal -->
+  <dialog id="whatsNewDialog" class="whats-new-dialog">
+    <div class="whats-new-head">
+      <div>
+        <span class="whats-new-badge">TeOS Notepad 1.0 (X)</span>
+        <h2 data-i18n="whatsNewTitle">Что нового в релизе X</h2>
+        <p data-i18n="whatsNewSubtitle">Эволюция от 0.2 к финальному релизу TeOS Notepad 1.0 (X) — все новые темы и возможности из TeOS Browser.</p>
+      </div>
+      <button class="icon" id="closeWhatsNew">×</button>
+    </div>
+    <ul class="whats-new-list">
+      <li data-i18n="whatsNewItem1">Обновлённые эпохи дизайна — Fluent 11 (Mica), Mavericks (Aqua), Yosemite (Vibrancy), Mac OS 9 (Platinum), SerenityOS, iOS 7 и iOS 26.</li>
+      <li data-i18n="whatsNewItem2">Material Design 3 Expressive — 6 цветовых палитр (Лаванда, Океан, Изумруд, Роза, Янтарь, Графит).</li>
+      <li data-i18n="whatsNewItem3">iOS 26 · Liquid Glass — переключение стиля иконок: Обычные, Тёмные, Прозрачные и Цветные с выбором оттенка.</li>
+      <li data-i18n="whatsNewItem4">Перенос профиля .teosprofile — единый экспорт/импорт тем и настроек между TeOS Browser и TeOS Notepad.</li>
+    </ul>
+    <div class="whats-new-themes">
+      <div class="whats-new-themes-title" data-i18n="whatsNewPickTheme">Быстрый выбор стартовой эпохи:</div>
+      <div id="whatsNewThemeGrid" class="whats-new-theme-grid"></div>
+    </div>
+    <div class="whats-new-footer">
+      <button type="button" id="startUsingXBtn" class="primary" data-i18n="whatsNewStartBtn">Начать работу в 1.0 (X)</button>
+    </div>
+  </dialog>
+
   <!-- Go to Line Dialog (⌘G) -->
   <dialog id="gotoDialog" class="compact-dialog">
-    <div class="dialoghead"><div><h2>Перейти к строке</h2><p>Введите номер строки документа</p></div><button class="icon" id="closeGoto">×</button></div>
+    <div class="dialoghead"><div><h2 data-i18n="gotoTitle">Перейти к строке</h2><p data-i18n="gotoDesc">Введите номер строки документа</p></div><button class="icon" id="closeGoto">×</button></div>
     <input id="gotoInput" type="number" min="1" placeholder="1">
-    <div class="account-actions"><button type="button" id="cancelGoto" class="appearance-button">Отмена</button><button type="button" id="submitGoto" class="primary">Перейти</button></div>
+    <div class="account-actions"><button type="button" id="cancelGoto" class="appearance-button" data-i18n="cancelBtn">Отмена</button><button type="button" id="submitGoto" class="primary" data-i18n="gotoBtn">Перейти</button></div>
   </dialog>
 
   <div id="toast" role="status"></div>
+  <script src="i18n.js"></script>
   <script src="renderer.js"></script>
 </body>
 </html>

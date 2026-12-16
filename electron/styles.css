@@ -1049,3 +1049,334 @@ body.serenity .dialoghead { margin: -24px -24px 18px; padding: 10px 14px; }
 body.serenity .dialoghead p { color: #ffefe2; }
 body.serenity .theme-menu .menu-item:hover { background: #c7b9ae; color: #000; }
 body.serenity .statusbar { background: var(--chrome); border-top: 2px solid #fff; }
+
+/* ==========================================================================
+   TeOS Notepad 1.0 (X) — Upgraded Themes, MD3 Palettes, iOS 26 Icons & X UI
+   ========================================================================== */
+.md3-palette-row,
+.ios26-icon-row {
+  margin: 12px 0;
+}
+.md3-palette-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.md3-pal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+.md3-pal-btn > span {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  display: inline-block;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16);
+}
+.md3-pal-btn.active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  box-shadow: 0 0 0 1px var(--accent);
+  font-weight: 600;
+}
+.ios26-tint-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.ios26-swatches {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ios26-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  padding: 0;
+}
+.color-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.color-control input[type="color"] {
+  width: 26px;
+  height: 24px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1px;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Profile Transfer Card (.teosprofile) */
+.profile-transfer-card {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 88%, var(--chrome));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.profile-transfer-card p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.profile-transfer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.about-actions {
+  margin-top: 14px;
+}
+
+/* What's New in X Modal */
+.whats-new-dialog {
+  width: min(560px, 92vw);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 22px 24px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+}
+.whats-new-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+}
+.whats-new-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.whats-new-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.whats-new-head h2 { margin: 0 0 4px; font-size: 20px; }
+.whats-new-head p { margin: 0; font-size: 12.5px; color: var(--muted); }
+.whats-new-list {
+  margin: 0 0 16px;
+  padding: 12px 14px 12px 28px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--chrome) 45%, var(--surface));
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.whats-new-themes-title {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+.whats-new-theme-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+.whats-new-chip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.whats-new-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+.whats-new-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* MD3 Dynamic Palettes (Ocean, Emerald, Rose, Amber, Mono) */
+body.material[data-md3-palette="ocean"] {
+  --bg: #e4eef9; --chrome: #e4eef9; --surface: #ffffff; --editor-bg: #f9fcff; --gutter-bg: #edf4fc;
+  --text: #151c24; --muted: #4a5b6e; --line: #c2d0e0; --accent: #1565a8; --md-fab: #7be8ff; --md-on-fab: #002b38;
+}
+body.material.dark[data-md3-palette="ocean"] {
+  --bg: #101720; --chrome: #101720; --surface: #1d2836; --editor-bg: #141d29; --gutter-bg: #192332;
+  --text: #e4eef9; --muted: #a6bad0; --line: #314257; --accent: #99cbff; --md-fab: #68dcff; --md-on-fab: #003546;
+}
+body.material[data-md3-palette="emerald"] {
+  --bg: #e5f3ea; --chrome: #e5f3ea; --surface: #ffffff; --editor-bg: #fafefc; --gutter-bg: #edf7f0;
+  --text: #151f19; --muted: #475b4f; --line: #c1d4c8; --accent: #1b6d43; --md-fab: #a2f57c; --md-on-fab: #143200;
+}
+body.material.dark[data-md3-palette="emerald"] {
+  --bg: #101914; --chrome: #101914; --surface: #1d2b22; --editor-bg: #141f18; --gutter-bg: #18251d;
+  --text: #e4f3e9; --muted: #a9c2b1; --line: #314639; --accent: #8bd9a8; --md-fab: #95e874; --md-on-fab: #123600;
+}
+body.material[data-md3-palette="rose"] {
+  --bg: #f9e8ee; --chrome: #f9e8ee; --surface: #ffffff; --editor-bg: #fffafc; --gutter-bg: #fbf0f4;
+  --text: #23171b; --muted: #614851; --line: #dcc3cc; --accent: #a3335a; --md-fab: #ffb199; --md-on-fab: #3e1100;
+}
+body.material.dark[data-md3-palette="rose"] {
+  --bg: #1d1216; --chrome: #1d1216; --surface: #301f26; --editor-bg: #22161b; --gutter-bg: #2a1b21;
+  --text: #f8e8ed; --muted: #ccb2bc; --line: #4e3640; --accent: #ffb0c9; --md-fab: #ffab91; --md-on-fab: #4a1400;
+}
+body.material[data-md3-palette="amber"] {
+  --bg: #f7eee3; --chrome: #f7eee3; --surface: #ffffff; --editor-bg: #fffdf9; --gutter-bg: #f9f2e8;
+  --text: #221a12; --muted: #5d4d3c; --line: #d9c8b4; --accent: #8e5200; --md-fab: #ffd56b; --md-on-fab: #362200;
+}
+body.material.dark[data-md3-palette="amber"] {
+  --bg: #1b150e; --chrome: #1b150e; --surface: #2e2419; --editor-bg: #211a12; --gutter-bg: #282016;
+  --text: #f6ede2; --muted: #cbbba8; --line: #4c3e2e; --accent: #ffb964; --md-fab: #ffd166; --md-on-fab: #3f2800;
+}
+body.material[data-md3-palette="mono"] {
+  --bg: #eceef2; --chrome: #eceef2; --surface: #ffffff; --editor-bg: #fbfcfd; --gutter-bg: #f1f3f7;
+  --text: #191b1f; --muted: #535863; --line: #c8cdd6; --accent: #3f434a; --md-fab: #cfd5df; --md-on-fab: #181b20;
+}
+body.material.dark[data-md3-palette="mono"] {
+  --bg: #141619; --chrome: #141619; --surface: #24282f; --editor-bg: #191c20; --gutter-bg: #1f2228;
+  --text: #eceef2; --muted: #b3bac6; --line: #3c424d; --accent: #c9cfd9; --md-fab: #aeb6c4; --md-on-fab: #1b1e24;
+}
+body.material #newTab,
+body.material #newTab:hover,
+body.material .md3-expressive-cta {
+  background: var(--md-fab, #ff9dff) !important;
+  color: var(--md-on-fab, #380b45) !important;
+}
+body.material .te-btn.active,
+body.material .te-pill.active {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+}
+body.material.dark .te-btn.active,
+body.material.dark .te-pill.active {
+  background: var(--md-fab, #ff9dff) !important;
+  color: var(--md-on-fab, #380b45) !important;
+}
+
+/* Upgraded Windows 11 Fluent (Bloom / Mica Chrome) */
+body.fluent #chrome {
+  background: linear-gradient(125deg, rgba(223, 238, 255, 0.92), rgba(242, 247, 253, 0.94));
+  backdrop-filter: blur(26px) saturate(160%);
+}
+body.fluent.dark #chrome {
+  background: linear-gradient(125deg, rgba(16, 28, 50, 0.94), rgba(26, 30, 42, 0.95));
+}
+
+/* Upgraded OS X Mavericks (Wave / Aqua Metallic Gloss) */
+body.mavericks #chrome {
+  background: linear-gradient(180deg, #e7eef4 0%, #cdd8e2 55%, #b9c7d4 100%);
+  border-bottom: 1px solid #6f8192;
+}
+body.mavericks.dark #chrome {
+  background: linear-gradient(180deg, #163d48 0%, #15344b 55%, #12293e 100%);
+  border-bottom: 1px solid #2e5975;
+}
+
+/* Upgraded OS X Yosemite (Warm Sunset Vibrancy) */
+body.yosemite #chrome {
+  background: linear-gradient(125deg, rgba(249, 236, 232, 0.88), rgba(235, 236, 245, 0.88));
+  backdrop-filter: blur(22px) saturate(180%);
+}
+body.yosemite.dark #chrome {
+  background: linear-gradient(125deg, rgba(46, 38, 48, 0.9), rgba(30, 34, 46, 0.9));
+}
+
+/* Upgraded Mac OS 9 (Platinum 6-Line Pinstripe Chrome & Lavender Scroll Accent) */
+body.macos9 #chrome {
+  background: repeating-linear-gradient(180deg, #cccccc 0 1px, #eeeeee 1px 3px);
+  border-bottom: 1px solid #000000;
+}
+body.macos9 .statusbar {
+  background: #dddddd;
+  border-top: 1px solid #000000;
+  color: #000000;
+}
+body.macos9 .te-btn.active,
+body.macos9 .te-pill.active,
+body.macos9 .tab.active {
+  background: #9999ff !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+
+/* Upgraded iOS 7 (Pastel Sky Bokeh Frost) */
+body.ios7 #chrome {
+  background: linear-gradient(130deg, rgba(162, 214, 248, 0.78), rgba(188, 198, 244, 0.78));
+  backdrop-filter: blur(24px) saturate(180%);
+}
+body.ios7.dark #chrome {
+  background: linear-gradient(130deg, rgba(24, 44, 72, 0.86), rgba(34, 40, 74, 0.86));
+}
+
+/* Upgraded iOS 26 Liquid Glass Icon Modes (Default / Dark / Clear / Tinted) */
+body.ios26[data-ios26-icons="dark"] #chrome .icon,
+body.ios26[data-ios26-icons="dark"] #chrome .te-btn,
+body.ios26[data-ios26-icons="dark"] #chrome .te-pill {
+  background: linear-gradient(155deg, rgba(32, 36, 44, 0.9), rgba(14, 16, 22, 0.94)) !important;
+  color: #7cd8ff !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+body.ios26[data-ios26-icons="clear"] #chrome .icon,
+body.ios26[data-ios26-icons="clear"] #chrome .te-btn,
+body.ios26[data-ios26-icons="clear"] #chrome .te-pill,
+body.ios26[data-ios26-icons="clear"] #chrome .te-group {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1)) !important;
+  backdrop-filter: blur(18px) saturate(210%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.78) !important;
+}
+body.ios26[data-ios26-icons="tinted"] #chrome .icon,
+body.ios26[data-ios26-icons="tinted"] #chrome .te-btn,
+body.ios26[data-ios26-icons="tinted"] #chrome .te-pill {
+  background: linear-gradient(155deg, color-mix(in srgb, var(--ios26-tint, #38bdf8) 44%, rgba(20, 26, 38, 0.78)), color-mix(in srgb, var(--ios26-tint, #38bdf8) 24%, rgba(12, 16, 26, 0.88))) !important;
+  color: color-mix(in srgb, var(--ios26-tint, #38bdf8) 80%, #ffffff) !important;
+  border: 1px solid color-mix(in srgb, var(--ios26-tint, #38bdf8) 70%, #ffffff) !important;
+}
+
+.about-mark { cursor: pointer; user-select: none; }
+.insider-badge {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #ffb300, #ff6b8b);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(255, 122, 102, 0.35);
+}
