@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: blob:">
   <title>TeOS Notepad</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -352,6 +352,8 @@
   </dialog>
 
   <div id="toast" role="status"></div>
+  <script src="vendor/liquid-glass.min.js"></script>
+  <script src="vendor/apple-buttons.js"></script>
   <script src="i18n.js"></script>
   <script src="renderer.js"></script>
 </body>

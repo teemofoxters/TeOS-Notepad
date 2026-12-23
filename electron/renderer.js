@@ -377,9 +377,44 @@ function applyTheme() {
     if ($('#ios26TintColor')) $('#ios26TintColor').value = iTint;
   }
   applyI18n();
+  syncIos26LiquidGlass();
   applyEditorTypography(activeTab());
   updateHighlightAndGutter();
   updateStatusBar();
+}
+
+function syncIos26LiquidGlass() {
+  const on = state.prefs.theme === 'ios26';
+  if (window.AppleButtons) {
+    window.AppleButtons.grow = 5;
+    window.AppleButtons.lean = 5;
+  }
+  const setGlass = (el, val) => {
+    if (!el) return;
+    if (on && val) {
+      if (el.getAttribute('data-glass') !== val) el.setAttribute('data-glass', val);
+    } else if (el.hasAttribute('data-glass')) {
+      el.removeAttribute('data-glass');
+    }
+  };
+  const setAppleBtn = (el, extra = []) => {
+    if (!el) return;
+    if (on) {
+      el.classList.add('apple-button', ...extra);
+    } else {
+      el.classList.remove('apple-button', 'glass', 'round', 'small', 'tinted', ...extra);
+      el.style.removeProperty('translate');
+      el.style.removeProperty('scale');
+      el.style.removeProperty('--press');
+    }
+  };
+  setGlass($('#themeMenu'), 'panel');
+  setGlass($('#findBar'), 'panel');
+  $$('.te-group, .te-select, .te-pill').forEach(el => setGlass(el, 'clear'));
+  $$('.tabsline > .icon').forEach(el => setAppleBtn(el, ['glass', 'round']));
+  $$('.te-btn, .te-pill').forEach(el => setAppleBtn(el, ['glass']));
+  $$('#settingsDialog .primary, #whatsNewDialog .primary, #gotoDialog .primary').forEach(el => setAppleBtn(el, []));
+  $$('#settingsDialog .appearance-button').forEach(el => setAppleBtn(el, ['glass']));
 }
 
 function renderStyles() {

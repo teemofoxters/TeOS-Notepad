@@ -1380,3 +1380,48 @@ body.ios26[data-ios26-icons="tinted"] #chrome .te-pill {
   font-weight: 700;
   box-shadow: 0 4px 16px rgba(255, 122, 102, 0.35);
 }
+
+/* iOS 26 Real Liquid Glass (millkivey/liquid-glass) + Apple Buttons Tuning */
+body.ios26 {
+  --glass-bezel: 14;
+  --glass-depth: 18;
+  --glass-gap: 8;
+  --glass-ior: 1.5;
+  --glass-blur: 2;
+  --glass-saturate: 1.65;
+  --glass-rainbow: 1.05;
+  --glass-shine: 0.72;
+  --glass-glow: 0.22;
+  --glass-rim: 1.1;
+  --tint: #007aff;
+}
+body.ios26.dark {
+  --glass-blur: 2.5;
+  --glass-saturate: 1.8;
+  --glass-shine: 0.56;
+  --tint: #38bdf8;
+}
+body.ios26 .tabsline > .icon.apple-button {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+}
+body.ios26 .te-btn.apple-button,
+body.ios26 .te-pill.apple-button {
+  min-height: 26px;
+  height: auto;
+  width: auto;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+body.ios26 .appearance-button.apple-button {
+  width: auto !important;
+  height: auto !important;
+  min-height: 30px;
+  padding: 6px 14px;
+  font-size: 12px;
+  white-space: nowrap;
+}
